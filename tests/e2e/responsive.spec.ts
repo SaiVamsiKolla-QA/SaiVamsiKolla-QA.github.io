@@ -22,7 +22,7 @@ for (const viewport of viewports) {
     await test.step('Verify primary content and controls remain visible', async () => {
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await expect(page.getByTestId('hero-primary-action')).toBeVisible();
-      await expect(page.getByRole('heading', { name: 'Evidence you can inspect.' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Building now', exact: true })).toBeVisible();
 
       const header = page.getByTestId('site-header');
       const main = page.getByRole('main');
