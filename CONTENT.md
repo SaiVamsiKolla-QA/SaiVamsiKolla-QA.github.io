@@ -74,40 +74,40 @@ Photo caption:
 
 ## Evidence strip
 
-- **7+ years:** Quality engineering experience
-- **20 QA engineers:** Coordinated across distributed work
-- **Building now:** AI-native test automation frameworks
+- **7+ years:** Quality engineering
+- **20 QA engineers:** Coordinated across distributed teams
+- **Building now:** Test automation frameworks for AI, APIs and web apps
 
 No defect counts belong in this strip.
 
-## Engineering focus
+## What I engineer
 
 Section heading:
 
-> Three connected quality disciplines.
+> What I engineer
 
 Introduction:
 
-> Tools support the engineering story: understand behavior, test realistic system boundaries, and make failures explainable.
+> Most of my work falls into three areas: testing AI behavior, testing APIs beyond the happy path, and building reliable browser automation.
 
 ### AI systems and behavioral quality
 
 Plain-language explanation:
 
-> I test whether AI systems understand user intent, use tools correctly, follow expected rules and produce useful results. I also test how they behave when information is missing, ambiguous or incorrect.
+> I test whether AI systems understand user intent, use tools correctly, follow expected rules and produce useful results. I also look at what happens when information is missing, ambiguous or incorrect.
 
 Evidence areas:
 
 - User intent and expected behavior
 - Tool-use validation
 - Output quality and failure handling
-- Evaluation of non-deterministic systems
+- Testing non-deterministic systems
 
 ### API, microservices and realistic data
 
 Plain-language explanation:
 
-> I test APIs and service boundaries beyond the happy path using contracts, realistic data, integration scenarios and deliberately difficult inputs.
+> I test APIs and service boundaries beyond the happy path with realistic data, integration scenarios and deliberately difficult inputs.
 
 Evidence areas:
 
@@ -120,24 +120,24 @@ Evidence areas:
 
 Plain-language explanation:
 
-> I build Playwright automation around accessible semantics, reliable fixtures and diagnostic evidence instead of brittle selectors and screenshots alone.
+> I use Playwright to build browser tests that are stable enough to trust in CI. When a test fails, I look at the network, console, traces and application state instead of relying on screenshots alone.
 
 Evidence areas:
 
-- Semantic locators and reliable fixtures
-- Browser, network, console, trace and logging evidence
-- Accessibility and responsive validation
-- Systems designed for testability
+- Semantic locators and reusable fixtures
+- Network, console and trace debugging
+- Accessibility and responsive checks
+- CI smoke and regression tests
 
 ## Engineering projects
 
 Section heading:
 
-> Evidence you can inspect.
+> Building now
 
 Supporting copy:
 
-> Active test automation frameworks exploring AI evaluation, API quality and reliable browser automation.
+> These are active projects I use to build and experiment with AI, API and browser testing.
 
 All three entries use the status **Active build** plus a concise maturity label.
 
@@ -145,7 +145,7 @@ All three entries use the status **Active build** plus a concise maturity label.
 
 - **Maturity:** Evaluation baseline implemented
 - **Problem:** Small local language models can sound confident while producing inconsistent or unsupported testing guidance.
-- **Implemented:** A local RAG-based testing mentor with document ingestion, grounded retrieval, citation and abstention rules, automated tests and an evaluation harness. Current work focuses on improving model quality and evaluation reliability.
+- **Implemented:** I built a local RAG-based testing mentor with document ingestion, grounded retrieval, citations, abstention rules and an evaluation harness. The current work is focused on improving retrieval quality and making the evaluations more reliable.
 - **Technologies:** Python, pytest, ChromaDB, DeepEval
 - **Repository:** <https://github.com/SaiVamsiKolla-QA/qa-agent>
 
@@ -153,7 +153,7 @@ All three entries use the status **Active build** plus a concise maturity label.
 
 - **Maturity:** Contract testing foundation implemented
 - **Problem:** APIs can behave correctly with normal data but fail when requests contain missing, unusual or invalid values. These failures are difficult to discover with happy-path tests alone.
-- **Implemented:** A contract and fuzz-testing framework that automatically sends valid and unusual API inputs, validates responses and helps expose schema, validation and error-handling problems.
+- **Implemented:** I built the first contract and fuzz-testing setup to send both normal and unusual API inputs and validate the responses. The project is now expanding into more workflow and failure scenarios.
 - **Technologies:** pytest, Schemathesis, Pydantic, Docker
 - **Repository:** <https://github.com/SaiVamsiKolla-QA/fhir-contract-fuzz>
 
@@ -161,7 +161,7 @@ All three entries use the status **Active build** plus a concise maturity label.
 
 - **Maturity:** CI foundation implemented
 - **Problem:** Checkout spans storefront, backend, data and third-party boundaries where timing and state make brittle UI tests easy to create.
-- **Implemented:** A Dockerized Playwright automation framework with page abstractions, controlled fixtures, readiness checks, smoke coverage, reporting and CI. Seeded cart and checkout coverage is still expanding.
+- **Implemented:** I set up the Medusa application in Docker and built the first Playwright test structure around it. The project currently has reusable page abstractions, controlled test data, startup checks, smoke tests, Allure reporting and CI. I’m now expanding the cart and checkout scenarios.
 - **Technologies:** Playwright, JavaScript, Docker, Allure
 - **Repository:** <https://github.com/SaiVamsiKolla-QA/medusa-checkout-e2e>
 
@@ -200,11 +200,11 @@ Led functional quality work for AI-assisted commerce workflows across 10–15 me
 
 **Edmonton · 2022 to 2024**
 
-Owned end-to-end quality validation across Guidewire ClaimCenter, PolicyCenter, BillingCenter and customer-facing insurance integrations.
+At Peace Hills, I tested insurance workflows across Guidewire ClaimCenter, PolicyCenter and BillingCenter, including the APIs and integrations connecting them to other systems.
 
 - Built the team’s first Selenium and Python regression automation framework.
-- Connected business rules, insurance workflows, integration behavior and release risk across high-consequence claims testing.
-- Worked across functional, API, database and system integration testing.
+- Worked across API, database, integration and functional testing.
+- Tested complex claims and insurance workflows across connected systems.
 
 ### Earlier experience
 
@@ -254,7 +254,7 @@ Heading:
 
 Supporting copy:
 
-> I bring AI systems testing, building reliable test automation, realistic test data, observability and failure diagnosis to product teams.
+> I work on AI systems, build reliable test automation, create realistic test data and make failures easier to diagnose.
 
 Primary action:
 
