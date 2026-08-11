@@ -584,7 +584,7 @@ h3 {
 
 .capability-strip ul {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
   padding: 1.6rem 0;
   list-style: none;

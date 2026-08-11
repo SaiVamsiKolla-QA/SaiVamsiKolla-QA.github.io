@@ -45,7 +45,7 @@ test('THEME-001 theme state, accessible action, focus, and persistence stay alig
       // WebKit follows the macOS preference that may omit controls from the Tab sequence.
       await toggle.focus();
     } else {
-      const resumeLink = page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'View resume' });
+      const resumeLink = page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'View Resume' });
       await resumeLink.focus();
       await page.keyboard.press('Tab');
     }

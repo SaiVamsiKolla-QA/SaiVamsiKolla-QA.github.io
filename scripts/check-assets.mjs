@@ -9,7 +9,7 @@ const contentPath = path.join(projectRoot, 'CONTENT.md');
 const robotsPath = path.join(projectRoot, 'robots.txt');
 const sitemapPath = path.join(projectRoot, 'sitemap.xml');
 const canonicalUrl = 'https://saivamsikolla-qa.github.io/';
-const requiredTnWording = 'Canadian citizen · Eligible to apply for TN status for qualifying U.S. roles';
+const requiredTnWording = 'Canadian citizen. Eligible to apply for TN status for qualifying U.S. roles.';
 
 const [html, css, content, robots, sitemap] = await Promise.all([
   readFile(htmlPath, 'utf8'),

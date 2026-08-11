@@ -26,7 +26,7 @@ test('CONTENT-001 ASSET-001 homepage exposes the core recruiter path', async ({ 
       await expect(previewLink).toHaveAttribute('target', '_blank');
       await expect(previewLink).toHaveAttribute('rel', /\bnoopener\b/);
       await expect(previewLink).toHaveAttribute('rel', /\bnoreferrer\b/);
-      await expect(previewLink).toHaveText('View resume');
+      await expect(previewLink).toHaveText('View Resume');
     }
 
     const visibleResumeLinks = resumePreviews.filter({ visible: true });
@@ -38,7 +38,7 @@ test('CONTENT-001 ASSET-001 homepage exposes the core recruiter path', async ({ 
 
     const resumeDownloads = page.locator('a[href="files/SaiVamsiKolla_Resume.pdf"][download]');
     await expect(resumeDownloads).toHaveCount(1);
-    await expect(resumeDownloads).toHaveAccessibleName('Download resume');
+    await expect(resumeDownloads).toHaveAccessibleName('Download Resume');
     await expect(resumeDownloads).not.toHaveAttribute('target', '_blank');
   });
 
@@ -46,23 +46,35 @@ test('CONTENT-001 ASSET-001 homepage exposes the core recruiter path', async ({ 
     const hero = page.locator('.hero-copy');
     const expertise = page.getByTestId('capability-list');
     const currentRole = page.locator('.experience-item').first();
+    const evidenceItems = page.locator('.capability-strip li');
 
     await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Sai Vamsi Kolla');
-    await expect(hero.locator('.hero-positioning')).toContainText('AI agents, APIs, microservices, and web automation');
-    await expect(hero.locator('.hero-lead')).toContainText('behavioral obligations and tool use');
-    await expect(hero.locator('.hero-lead')).toContainText('testability and observability');
-    await expect(hero.locator('.hero-lead')).toContainText('browser, network, console, trace, and logging evidence');
-    await expect(page.locator('.capability-strip li').first()).toHaveText('7+ years of quality engineering experience');
-    await expect(page.locator('.capability-strip li')).toHaveCount(4);
+    await expect(hero.locator('.hero-positioning')).toHaveText('Quality engineering for AI systems, APIs, microservices and UI automation.');
+    await expect(hero.locator('.hero-lead')).toHaveText(
+      'I test how AI systems, APIs and web applications behave under realistic conditions. I design automation, model difficult data and failure paths, improve testability and use logs, traces, browser and network evidence to diagnose failures.',
+    );
+    await expect(evidenceItems).toHaveCount(3);
+    await expect(evidenceItems.locator('strong')).toHaveText([
+      '7+ years',
+      '20 QA engineers',
+      'Building now',
+    ]);
+    await expect(evidenceItems.locator('span')).toHaveText([
+      'Quality engineering experience',
+      'Coordinated across distributed work',
+      'AI-native test automation frameworks',
+    ]);
+    const evidenceText = await page.locator('.capability-strip').innerText();
+    expect(evidenceText).not.toMatch(/10–15 integrations|3 active builds|AI product quality/i);
     await expect(hero.locator('.availability')).toHaveText(
-      'Vancouver, BC, Canada · Canadian citizen · Eligible to apply for TN status for qualifying U.S. roles',
+      'Vancouver, BC, Canada. Canadian citizen. Eligible to apply for TN status for qualifying U.S. roles.',
     );
     expect(await page.locator('body').innerText()).not.toMatch(/eligible to work in (?:the )?US\s*\(TN visa\)/i);
 
     const capabilityHeadings = [
-      'AI Systems and Behavioral Quality',
-      'API, Microservices, and Realistic Data',
-      'UI Automation, Testability, and Observability',
+      'AI systems and behavioral quality',
+      'API, microservices and realistic data',
+      'UI automation, testability and observability',
     ];
     await expect(expertise.locator('.expertise-card')).toHaveCount(capabilityHeadings.length);
     for (const heading of capabilityHeadings) {
@@ -73,11 +85,47 @@ test('CONTENT-001 ASSET-001 homepage exposes the core recruiter path', async ({ 
     expect(await hero.innerText()).not.toMatch(restrictedPositioning);
     expect(await expertise.innerText()).not.toMatch(restrictedPositioning);
     expect(await currentRole.innerText()).not.toMatch(/mobile|health|HealthKit|BLE|wearable|device synchronization/i);
-    await expect(currentRole).toContainText('multi-agent AI product across agent behavior, APIs, microservices, data flows, and end-to-end product risk');
+    await expect(currentRole).toContainText('multi-agent AI product across AI behavior, APIs, microservices, data flows and end-to-end product risk');
 
     const visiblePageText = await page.locator('body').innerText();
-    expect(visiblePageText).not.toContain('Guidewire');
+    expect(visiblePageText).not.toMatch(/behavioral obligations|agent obligations/i);
+    expect(visiblePageText).not.toMatch(/\bbehaviour(?:al)?\b/i);
+    expect(visiblePageText).not.toContain('résumé');
     expect(visiblePageText).not.toContain('\u2014');
+  });
+
+  await test.step('Verify project, UI automation, and Guidewire specialty boundaries', async () => {
+    const projects = page.getByTestId('building-project-list');
+    const fhirProject = projects.locator('article', { hasText: 'fhir-contract-fuzz' });
+    const medusaProject = projects.locator('article', { hasText: 'medusa-checkout-e2e' });
+    const peaceHillsRole = page.locator('.experience-item', { hasText: 'Peace Hills General Insurance' });
+
+    await expect(page.locator('#building')).toContainText('Active test automation frameworks exploring AI evaluation, API quality and reliable browser automation.');
+    await expect(fhirProject.getByRole('heading', { name: 'fhir-contract-fuzz', exact: true })).toBeVisible();
+    await expect(fhirProject).toContainText(
+      'APIs can behave correctly with normal data but fail when requests contain missing, unusual or invalid values. These failures are difficult to discover with happy-path tests alone.',
+    );
+    await expect(fhirProject).not.toContainText('HAPI FHIR');
+    for (const technology of ['pytest', 'Schemathesis', 'Pydantic', 'Docker']) {
+      await expect(fhirProject.getByText(technology, { exact: true })).toBeVisible();
+    }
+
+    const uiCapability = page.locator('.expertise-card', { hasText: 'UI automation, testability and observability' });
+    await expect(uiCapability).toContainText('Playwright');
+    await expect(medusaProject.getByText('Playwright', { exact: true })).toBeVisible();
+    await expect(medusaProject.getByRole('heading', { name: 'medusa-checkout-e2e', exact: true })).toBeVisible();
+    await expect(peaceHillsRole).toContainText('Selenium');
+
+    const experienceText = await page.locator('#experience').innerText();
+    const credentialsText = await page.locator('#credentials').innerText();
+    for (const term of ['Guidewire', 'ClaimCenter', 'PolicyCenter', 'BillingCenter']) {
+      expect(experienceText).toContain(term);
+    }
+    expect(credentialsText).toContain('Guidewire Certified Associate');
+    expect(credentialsText).toContain('Insurance Suite Analyst');
+    for (const selector of ['.hero', '#expertise', '#building', '#contact']) {
+      expect(await page.locator(selector).innerText()).not.toContain('Guidewire');
+    }
   });
 
   await test.step('Verify recruiter metadata matches the positioning', async () => {
@@ -111,13 +159,14 @@ test('CONTACT-001 email remains visible and copy feedback handles Clipboard API 
 
   await openPortfolio(page);
 
-  const emailLink = page.locator('#contact').getByRole('link', { name: 'Email Sai', exact: true });
+  const emailLink = page.locator('#contact').getByRole('link', { name: 'Sai Vamsi Kolla', exact: true });
   const copyButton = page.getByRole('button', { name: 'Copy email' });
   const status = page.locator('#copy-email-status');
 
   await test.step('Verify the visible and accessible contact controls', async () => {
     await expect(emailLink).toBeVisible();
     await expect(emailLink).toHaveAttribute('href', 'mailto:saivamsikolla@gmail.com');
+    await expect(page.getByText('Email Sai', { exact: true })).toHaveCount(0);
     await expect(page.getByText('saivamsikolla@gmail.com', { exact: true })).toBeVisible();
     await expect(page.locator('#contact a[href^="mailto:"]')).toHaveCount(1);
     await expect(copyButton).toBeVisible();

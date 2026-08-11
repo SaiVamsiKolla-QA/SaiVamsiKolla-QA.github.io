@@ -8,9 +8,9 @@ Last synchronized: August 2026.
 
 - Present Sai as a quality engineer who designs systems, understands product risk, promotes testability, and communicates release confidence.
 - Primary role: **Senior SDET · AI Quality Engineer**.
-- Keep core positioning focused on AI systems, APIs, UI automation, web quality, testability, observability, failure diagnosis, quality architecture, and release confidence.
-- Past platform-specific work may appear only as limited historical context when necessary. Do not present it as a specialization or career direction.
-- Do not position Sai around a single insurance platform.
+- Keep core positioning focused on AI systems, APIs, UI automation, test automation framework development, testability, observability, failure diagnosis, quality engineering, and release confidence.
+- Keep factual Guidewire and insurance systems experience visible as an additional specialty in Experience and Credentials.
+- Do not make Guidewire the primary portfolio headline or introduce it into unrelated sections.
 - Do not promote defect counts as proof of seniority.
 - Describe personal repositories as active builds, prototypes, architecture-stage work, or early explorations.
 - Do not invent project outcomes, test results, coverage, maturity, production usage, screenshots, or business impact.
@@ -28,7 +28,7 @@ Navigation:
 4. About → `#about`
 5. Contact → `#contact`
 
-Primary header action: View resume → `files/SaiVamsiKolla_Resume.pdf` in a new tab.
+Primary header action: View Resume → `files/SaiVamsiKolla_Resume.pdf` in a new tab.
 
 Secondary control: persisted light/dark theme toggle.
 
@@ -44,15 +44,15 @@ Name and H1:
 
 Positioning:
 
-> Quality engineering for AI agents, APIs, microservices, and web automation.
+> Quality engineering for AI systems, APIs, microservices and UI automation.
 
 Supporting copy:
 
-> I validate behavioral obligations and tool use, model realistic data and failure paths, design for testability and observability, and diagnose failures with browser, network, console, trace, and logging evidence.
+> I test how AI systems, APIs and web applications behave under realistic conditions. I design automation, model difficult data and failure paths, improve testability and use logs, traces, browser and network evidence to diagnose failures.
 
 Primary CTA:
 
-> View resume
+> View Resume
 
 Secondary CTA:
 
@@ -60,20 +60,23 @@ Secondary CTA:
 
 Availability:
 
-> Vancouver, BC, Canada · Canadian citizen · Eligible to apply for TN status for qualifying U.S. roles
+> Vancouver, BC, Canada. Canadian citizen. Eligible to apply for TN status for qualifying U.S. roles.
 
 Professional links:
 
 - GitHub: <https://github.com/SaiVamsiKolla-QA>
 - LinkedIn: <https://www.linkedin.com/in/saivamsi-kolla/>
-- Email Sai → `#contact`
+- Sai Vamsi Kolla → `#contact`
+
+Photo caption:
+
+> Building confidence in complex systems
 
 ## Evidence strip
 
 - **7+ years:** Quality engineering experience
 - **20 QA engineers:** Coordinated across distributed work
-- **10–15 integrations:** Validated across commerce workflows
-- **AI product quality:** Current end-to-end engineering ownership
+- **Building now:** AI-native test automation frameworks
 
 No defect counts belong in this strip.
 
@@ -87,42 +90,42 @@ Introduction:
 
 > Tools support the engineering story: understand behavior, test realistic system boundaries, and make failures explainable.
 
-### AI Systems and Behavioral Quality
+### AI systems and behavioral quality
 
 Plain-language explanation:
 
-> I turn user intent into observable checks for agent obligations, constraints, tool use, output quality, and failure behavior.
+> I test whether AI systems understand user intent, use tools correctly, follow expected rules and produce useful results. I also test how they behave when information is missing, ambiguous or incorrect.
 
 Evidence areas:
 
-- Intent, obligation, and tool-use validation
-- Output invariants and failure behavior
+- User intent and expected behavior
+- Tool-use validation
+- Output quality and failure handling
 - Evaluation of non-deterministic systems
-- Evidence that explains why behavior failed
 
-### API, Microservices, and Realistic Data
+### API, microservices and realistic data
 
 Plain-language explanation:
 
-> I test service boundaries beyond the happy path with explicit contracts, realistic system state, and deliberately difficult data.
+> I test APIs and service boundaries beyond the happy path using contracts, realistic data, integration scenarios and deliberately difficult inputs.
 
 Evidence areas:
 
-- OpenAPI contracts and schema validation
-- Contract, integration, and fuzz testing
-- Seeded data and stateful workflows
-- Missing, extreme, contradictory, and invalid data
+- API contracts and schema validation
+- Integration and fuzz testing
+- Realistic and stateful test data
+- Missing, extreme and invalid inputs
 
-### UI Automation, Testability, and Observability
+### UI automation, testability and observability
 
 Plain-language explanation:
 
-> I build Playwright automation around accessible semantics, reliable fixtures, and diagnostic evidence instead of brittle selectors and screenshots alone.
+> I build Playwright automation around accessible semantics, reliable fixtures and diagnostic evidence instead of brittle selectors and screenshots alone.
 
 Evidence areas:
 
 - Semantic locators and reliable fixtures
-- Browser, network, console, trace, and logging evidence
+- Browser, network, console, trace and logging evidence
 - Accessibility and responsive validation
 - Systems designed for testability
 
@@ -134,50 +137,58 @@ Section heading:
 
 Supporting copy:
 
-> Three active builds that demonstrate AI evaluation, API quality, and reliable browser automation.
+> Active test automation frameworks exploring AI evaluation, API quality and reliable browser automation.
 
 All three entries use the status **Active build** plus a concise maturity label.
 
 ### qa-agent
 
 - **Maturity:** Evaluation baseline implemented
-- **Problem:** Small local language models can sound authoritative while producing inconsistent or unsupported testing guidance.
-- **Implemented:** A local RAG mentor with document ingestion, CLI queries, grounded retrieval, citation and abstention rules, automated tests, and a golden evaluation harness. Current work improves model quality and evaluation reliability.
+- **Problem:** Small local language models can sound confident while producing inconsistent or unsupported testing guidance.
+- **Implemented:** A local RAG-based testing mentor with document ingestion, grounded retrieval, citation and abstention rules, automated tests and an evaluation harness. Current work focuses on improving model quality and evaluation reliability.
 - **Technologies:** Python, pytest, ChromaDB, DeepEval
 - **Repository:** <https://github.com/SaiVamsiKolla-QA/qa-agent>
 
 ### fhir-contract-fuzz
 
-- **Maturity:** Test architecture implemented
-- **Problem:** FHIR integrations can fail when live API behavior drifts from expected resource shapes or mishandles unusual inputs.
-- **Implemented:** A Dockerized HAPI FHIR target, HTTP adapter, initial Pydantic contract model, capability-statement smoke test, and CI structure. Contract, workflow, and fuzz coverage is expanding from this working foundation.
-- **Technologies:** pytest, Schemathesis, pydantic, Docker
+- **Maturity:** Contract testing foundation implemented
+- **Problem:** APIs can behave correctly with normal data but fail when requests contain missing, unusual or invalid values. These failures are difficult to discover with happy-path tests alone.
+- **Implemented:** A contract and fuzz-testing framework that automatically sends valid and unusual API inputs, validates responses and helps expose schema, validation and error-handling problems.
+- **Technologies:** pytest, Schemathesis, Pydantic, Docker
 - **Repository:** <https://github.com/SaiVamsiKolla-QA/fhir-contract-fuzz>
 
 ### medusa-checkout-e2e
 
 - **Maturity:** CI foundation implemented
-- **Problem:** Checkout spans storefront, backend, data, and third-party boundaries where timing and state make brittle UI tests easy to create.
-- **Implemented:** A Dockerized Medusa stack with page objects, injected fixtures, readiness polling, smoke checks, linting, Allure reporting, and CI. Seeded cart and checkout coverage is expanding from this foundation.
+- **Problem:** Checkout spans storefront, backend, data and third-party boundaries where timing and state make brittle UI tests easy to create.
+- **Implemented:** A Dockerized Playwright automation framework with page abstractions, controlled fixtures, readiness checks, smoke coverage, reporting and CI. Seeded cart and checkout coverage is still expanding.
 - **Technologies:** Playwright, JavaScript, Docker, Allure
 - **Repository:** <https://github.com/SaiVamsiKolla-QA/medusa-checkout-e2e>
 
 ## Experience and leadership
 
+Section heading:
+
+> Quality ownership across AI products, digital commerce, insurance systems and complex enterprise platforms.
+
+Introduction:
+
+> Recent work is organized around the systems, risks and responsibilities I owned, not a repeated resume inventory.
+
 ### Quality Engineer · mimik
 
-**Vancouver · 2026–present**
+**Vancouver · 2026 to present**
 
-Own quality engineering for a multi-agent AI product across agent behavior, APIs, microservices, data flows and end-to-end product risk.
+Own quality engineering for a multi-agent AI product across AI behavior, APIs, microservices, data flows and end-to-end product risk.
 
 - Defined the test strategy and quality process for a new AI product area.
-- Built an automation foundation using Schemathesis, pytest and behavioral evaluation.
-- Designed checks around contracts, structured outputs, obligations, invariants and cross-service failure evidence.
+- Built API and service automation using Schemathesis and pytest.
+- Designed tests for expected AI behavior, structured outputs, difficult data and cross-service failures.
 - Improved testability through logging, reporting, tracing and deterministic test data.
 
 ### Test Lead · HCLTech, client Meta
 
-**Vancouver · 2025–2026**
+**Vancouver · 2025 to 2026**
 
 Led functional quality work for AI-assisted commerce workflows across 10–15 merchant integrations on iOS, Android, and Shopify.
 
@@ -187,18 +198,18 @@ Led functional quality work for AI-assisted commerce workflows across 10–15 me
 
 ### Senior QA Analyst · Peace Hills General Insurance
 
-**Edmonton · 2022–2024**
+**Edmonton · 2022 to 2024**
 
-Owned end-to-end validation for enterprise claims, policy, billing and customer-portal integrations.
+Owned end-to-end quality validation across Guidewire ClaimCenter, PolicyCenter, BillingCenter and customer-facing insurance integrations.
 
-- Built the team’s first Selenium and Python regression-automation framework.
-- Connected business rules, integration behavior, and release risk across a high-consequence claims workflow.
-- Worked across functional, API, database, and system-integration testing.
+- Built the team’s first Selenium and Python regression automation framework.
+- Connected business rules, insurance workflows, integration behavior and release risk across high-consequence claims testing.
+- Worked across functional, API, database and system integration testing.
 
 ### Earlier experience
 
-- **QA Analyst · TELUS · 2021–2022:** System integration, regression, and A/B validation across 12 Agile releases.
-- **Software Engineer, QA · Accenture · 2016–2019:** Enterprise insurance implementations, UI/API/database validation and support for 30+ releases.
+- **QA Analyst · TELUS · 2021 to 2022:** System integration, regression and A/B validation across 12 Agile releases.
+- **Software Engineer, QA · Accenture · 2016 to 2019:** Supported enterprise Guidewire implementations through UI, API, database, integration and release validation.
 
 ## Quality-engineering approach
 
@@ -206,10 +217,14 @@ Section heading:
 
 > Four steps from intent to confidence.
 
-1. **Understand intent and product risk:** Clarify what the system must accomplish and where behavior, data, integration, accessibility, or reliability can fail.
-2. **Model realistic data and failure paths:** Create valid, missing, extreme, contradictory, invalid, and stateful scenarios.
-3. **Validate contracts and behavior:** Check service boundaries and deterministic results, then evaluate AI behavior against clear obligations.
-4. **Diagnose failures and communicate confidence:** Connect logs, traces, browser evidence, and system state to explain failures, coverage, and remaining risk.
+Introduction:
+
+> A concise loop for making product risk, system behavior and failure evidence understandable.
+
+1. **Understand intent and product risk:** Clarify what the system must accomplish and where behavior, data, integration, accessibility or reliability can fail.
+2. **Model realistic data and failure paths:** Create valid, missing, extreme, contradictory, invalid and stateful scenarios.
+3. **Validate contracts and behavior:** Check service boundaries and deterministic results, then evaluate AI behavior against clear expectations.
+4. **Diagnose failures and communicate confidence:** Connect logs, traces, browser evidence and system state to explain failures, coverage and remaining risk.
 
 ## Credentials
 
@@ -217,6 +232,7 @@ Section heading:
 
 - ISTQB Advanced Test Automation Engineer, 2025, Advanced
 - AWS Certified AI Practitioner, 2024, Early adopter
+- Guidewire Certified Associate, 2024, Insurance Suite Analyst
 - ISTQB Certified Tester, 2018, Foundation level
 
 ### Education
@@ -228,7 +244,7 @@ Section heading:
 
 > I moved from India to Canada in 2019 for my master’s degree and progressed from dishwasher to front supervisor while studying.
 
-> That experience reinforced the adaptability, ownership, calm coordination, and persistence I now bring to quality engineering and technical leadership.
+> That experience strengthened the adaptability, ownership, calm coordination and persistence I now bring to quality engineering and technical leadership.
 
 ## Contact call to action
 
@@ -238,11 +254,11 @@ Heading:
 
 Supporting copy:
 
-> I bring AI behavioral testing, API and browser automation, realistic test data, observability, and failure diagnosis to product teams.
+> I bring AI systems testing, building reliable test automation, realistic test data, observability and failure diagnosis to product teams.
 
 Primary action:
 
-- Email Sai: <mailto:saivamsikolla@gmail.com>
+- Sai Vamsi Kolla: <mailto:saivamsikolla@gmail.com>
 
 Supporting links:
 

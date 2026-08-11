@@ -52,6 +52,24 @@ for (const viewport of viewports) {
       expect(outOfBounds, 'Interactive controls and content cards should stay within the viewport').toEqual([]);
     });
 
+    await test.step('Verify the three evidence items remain balanced', async () => {
+      const evidenceItems = page.locator('.capability-strip li');
+      await expect(evidenceItems).toHaveCount(3);
+      const boxes = await evidenceItems.evaluateAll((items) => items.map((item) => {
+        const bounds = item.getBoundingClientRect();
+        return { top: bounds.top, bottom: bounds.bottom, width: bounds.width };
+      }));
+
+      if (viewport.width > 820) {
+        expect(Math.max(...boxes.map(({ top }) => top)) - Math.min(...boxes.map(({ top }) => top))).toBeLessThanOrEqual(1);
+        expect(Math.max(...boxes.map(({ width }) => width)) - Math.min(...boxes.map(({ width }) => width))).toBeLessThanOrEqual(1);
+      } else {
+        expect(boxes[1]!.top).toBeGreaterThanOrEqual(boxes[0]!.bottom);
+        expect(boxes[2]!.top).toBeGreaterThanOrEqual(boxes[1]!.bottom);
+        expect(Math.max(...boxes.map(({ width }) => width)) - Math.min(...boxes.map(({ width }) => width))).toBeLessThanOrEqual(1);
+      }
+    });
+
     await test.step('Verify the appropriate navigation mode', async () => {
       const trigger = page.getByRole('button', { name: 'Open navigation menu' });
       if (viewport.width < 1080) {
@@ -81,7 +99,7 @@ for (const viewport of viewports) {
         await page.keyboard.press('Escape');
         await expect(page.getByTestId('mobile-navigation')).toBeHidden();
 
-        const emailLink = page.locator('#contact').getByRole('link', { name: 'Email Sai', exact: true });
+        const emailLink = page.locator('#contact').getByRole('link', { name: 'Sai Vamsi Kolla', exact: true });
         const copyButton = page.getByRole('button', { name: 'Copy email' });
         await expect(emailLink).toBeVisible();
         await expect(copyButton).toBeVisible();
