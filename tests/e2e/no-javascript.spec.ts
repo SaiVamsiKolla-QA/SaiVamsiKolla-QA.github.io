@@ -29,7 +29,7 @@ test('A11Y-001 core portfolio content and navigation work without JavaScript', a
           .map((section) => section.id || section.className),
       );
       expect(hiddenSections).toEqual([]);
-      await expect(noJsPage.locator('#contact').getByRole('link', { name: 'Email Sai' })).toBeVisible();
+      await expect(noJsPage.locator('#contact').getByRole('link', { name: 'Sai Vamsi Kolla', exact: true })).toBeVisible();
       await expect(noJsPage.getByText('saivamsikolla@gmail.com', { exact: true })).toBeVisible();
       await expect(noJsPage.locator('#contact a[href^="mailto:"]')).toHaveCount(1);
       await expect(noJsPage.getByRole('button', { name: 'Copy email' })).toBeHidden();
