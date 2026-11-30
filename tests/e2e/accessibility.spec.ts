@@ -165,3 +165,55 @@ test('A11Y-005 focus indicators remain visible across representative light and d
     contentType: 'application/json',
   });
 });
+
+test('A11Y-006 compact navigation icon and keyboard focus survive forced colors', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ forcedColors: 'active' });
+  for (const theme of ['light', 'dark'] as const) {
+    await openPortfolio(page, { theme });
+    const trigger = page.getByRole('button', { name: 'Open navigation menu' });
+    await trigger.focus();
+    for (const open of [false, true]) {
+      if (open) await page.keyboard.press('Enter');
+      const strokes = await trigger.locator('span').evaluateAll((elements) => elements.map((element) => {
+        const style = getComputedStyle(element);
+        return { border: style.borderTopStyle, width: Number.parseFloat(style.borderTopWidth), color: style.borderTopColor, opacity: style.opacity };
+      }));
+      for (const stroke of strokes.filter(({ opacity }) => opacity !== '0')) {
+        expect(stroke.border).toBe('solid');
+        expect(stroke.width).toBeGreaterThanOrEqual(2);
+        const background = await trigger.evaluate((element) => getComputedStyle(element).backgroundColor);
+        expect(stroke.color).not.toBe(background);
+      }
+    }
+    await page.keyboard.press('Tab');
+    const link = page.getByRole('link', { name: 'Expertise', exact: true });
+    await expect(link).toBeFocused();
+    expect(await link.evaluate((element) => getComputedStyle(element).outlineStyle)).toBe('solid');
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await expect(page.getByTestId('mobile-navigation')).toBeHidden();
+  }
+});
+
+test('A11Y-007 print text retains contrast in both themes with backgrounds enabled or omitted', async ({ page }) => {
+  await page.emulateMedia({ media: 'print' });
+  for (const theme of ['light', 'dark'] as const) {
+    await openPortfolio(page, { theme });
+    await expect(page.getByRole('banner')).toBeHidden();
+    const colors = await page.locator('.button-primary, .technology-list li, .status-label').evaluateAll((elements) => elements.map((element) => {
+      const style = getComputedStyle(element);
+      const hex = (color: string) => '#' + color.match(/\d+/g)!.slice(0, 3).map((value) => Number(value).toString(16).padStart(2, '0')).join('');
+      return {
+        name: element.textContent?.trim(),
+        text: hex(style.color),
+        background: style.backgroundColor === 'rgba(0, 0, 0, 0)' ? '#ffffff' : hex(style.backgroundColor),
+      };
+    }));
+    expect(colors.length).toBeGreaterThan(1);
+    for (const color of colors) {
+      expect(contrastRatio(color.text, color.background), `${theme}: ${color.name} on its printed background`).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(color.text, '#ffffff'), `${theme}: ${color.name} without printed backgrounds`).toBeGreaterThanOrEqual(4.5);
+    }
+  }
+});

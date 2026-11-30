@@ -19,6 +19,8 @@ Pull-request gates use Chromium desktop plus one emulated Chromium mobile profil
 
 Responsive tests assert geometry and overflow; screenshots are supporting evidence, not the only oracle.
 
+Headings use balanced wrapping and fluid sizes with font-relative components. Responsive checks also enlarge the root text size to 200% at desktop and mobile widths to verify heading, supporting-copy and control growth and wrapping; this simulation does not replace real browser zoom or OS text-scaling review.
+
 ## 4. Stable locator strategy
 
 Tests prefer `getByRole()` plus accessible name, then stable visible text, then section IDs. Test IDs are limited to state or contract boundaries that cannot be located as clearly through semantics: `site-header`, `mobile-navigation`, `theme-toggle`, `hero-primary-action`, `resume-link`, `capability-list`, and `building-project-list`.
@@ -29,9 +31,11 @@ Future changes should preserve the behavior and accessible meaning, not exact wr
 
 | Component | Observable states | Contract |
 | --- | --- | --- |
-| Compact navigation | Closed/open, desktop/compact | Trigger `aria-expanded`, accessible action name, menu `hidden`, and visible state agree. Resizing to desktop resets stale open state. |
+| Compact navigation | Closed/open, desktop/compact | Trigger `aria-expanded`, accessible action name, menu `hidden`, and visible state agree. Inline navigation is used only when the row fits; compact mode also applies when enlarged text exceeds the available width. Returning to inline navigation resets stale open state. |
 | Theme toggle | Light/dark | Root `data-theme`, toggle `aria-pressed`, accessible action name, theme-color metadata, and stored preference agree. |
 | Copy email | Hidden/available/success/failure | The control is exposed only when the modern Clipboard API is available. The email address and mail link remain usable without it. Success and failure feedback is announced politely. |
+
+Theme changes stored in another tab synchronize the current tab, including color-scheme metadata and the toggle action. Clearing the stored preference in another tab restores the current system theme. Without a stored override, OS theme changes update the page. Toggling to the system’s current scheme removes the stored override; explicit overrides survive later OS changes. Valid theme query parameters control initialization and ignore cross-tab preference changes. Blocked storage must not prevent rendering or manual theme changes.
 
 ## 6. Keyboard expectations
 
@@ -47,6 +51,8 @@ Future changes should preserve the behavior and accessible meaning, not exact wr
 The target is WCAG 2.2 AA. The page uses one H1, semantic landmarks, labelled sections, logical heading levels, named controls, useful image alternative text, non-color state cues, reduced-motion support, visible focus, and light/dark tokens designed for contrast. Axe runs against desktop and mobile light/dark states and the open mobile menu, failing on serious or critical findings.
 
 Automated scans do not replace keyboard testing, screen-reader review, 200%/400% zoom, contrast review, reading-order review, print review, or human usability evaluation. Passing automation must never be described as proof that the site is fully accessible.
+
+Forced-colors checks verify that compact-menu strokes remain visible in both themes and menu states, with keyboard focus and Escape restoration. Print checks verify readable primary-action, technology-label and status text in both themes, including when backgrounds are omitted. These checks do not replace Windows High Contrast or paginated print review.
 
 ## 8. Deterministic test behavior
 

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>Sai Vamsi Kolla | Senior SDET · AI Quality Engineer</title>
   <meta name="description" content="Sai Vamsi Kolla is a Senior SDET and AI Quality Engineer who tests AI-agent behavior, APIs, microservices, and web applications through realistic data, automation, testability, and failure diagnosis.">
   <link rel="canonical" href="https://saivamsikolla-qa.github.io/">
@@ -47,16 +48,21 @@
   <script>
     (function () {
       var root = document.documentElement;
-      var selectedTheme = null;
-      try {
-        selectedTheme = new URLSearchParams(window.location.search).get('theme') || localStorage.getItem('theme');
-      } catch (error) {
-        selectedTheme = null;
+      var queryTheme = new URLSearchParams(window.location.search).get('theme');
+      var selectedTheme = queryTheme;
+      if (queryTheme !== 'light' && queryTheme !== 'dark') {
+        try {
+          selectedTheme = localStorage.getItem('theme');
+        } catch (error) {
+          selectedTheme = null;
+        }
       }
-      if (selectedTheme !== 'light' && selectedTheme !== 'dark') {
-        selectedTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      root.dataset.theme = selectedTheme;
+      var preference = selectedTheme === 'light' || selectedTheme === 'dark' ? selectedTheme : 'system';
+      root.dataset.themePreference = preference;
+      root.dataset.theme = preference === 'system'
+        ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        : preference;
+      document.querySelector('meta[name="color-scheme"]').content = preference === 'system' ? 'light dark' : preference;
     })();
   </script>
   <link rel="stylesheet" href="css/style.css?v=20260803">

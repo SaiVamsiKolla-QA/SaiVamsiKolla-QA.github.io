@@ -10,6 +10,30 @@ const viewports = [
   { name: 'smallest-mobile', width: 320, height: 568 },
 ] as const;
 
+for (const width of [1440, 390]) {
+  test(`RESP-001 headings, supporting copy and controls grow and wrap at 200% text size at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await openPortfolio(page, { theme: 'light' });
+    // Screen-reader-only headings intentionally use a clipped 1px box.
+    const headings = page.getByRole('main').getByRole('heading').and(page.locator(':not(.visually-hidden)'))
+      .or(page.locator('.hero-positioning, .hero-lead, main a:visible, main button:visible'));
+    const originalSizes = await headings.evaluateAll((elements) => elements.map((element) =>
+      Number.parseFloat(getComputedStyle(element).fontSize),
+    ));
+    await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+    const scaled = await headings.evaluateAll((elements) => elements.map((element) => ({
+      size: Number.parseFloat(getComputedStyle(element).fontSize),
+      width: element.getBoundingClientRect().width,
+      scrollWidth: element.scrollWidth,
+    })));
+    for (const [index, heading] of scaled.entries()) {
+      expect(heading.size).toBeGreaterThan(originalSizes[index]!);
+      expect(heading.scrollWidth).toBeLessThanOrEqual(heading.width + 1);
+    }
+    await expectNoHorizontalOverflow(page);
+  });
+}
+
 for (const viewport of viewports) {
   test(`RESP-001 ${viewport.name} keeps the recruiter path usable at ${viewport.width}x${viewport.height}`, async ({ page }, testInfo) => {
     annotateRequirements(testInfo, 'RESP-001');
@@ -125,5 +149,33 @@ for (const viewport of viewports) {
         return sectionTop >= headerHeight - 1;
       }).toBe(true);
     });
+  });
+}
+
+for (const width of [1079, 1080, 1081, 1200, 1440]) {
+  test(`RESP-001 navigation fits at 200% text size around the breakpoint at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await openPortfolio(page, { theme: 'light' });
+    await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+    const trigger = page.getByRole('button', { name: 'Open navigation menu' });
+    if (await trigger.isVisible()) {
+      await trigger.click();
+      await expect(page.getByRole('navigation', { name: 'Primary navigation' })).toBeVisible();
+    }
+    const links = page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link');
+    const boxes = await links.evaluateAll((elements) => elements.map((element) => {
+      const rect = element.getBoundingClientRect();
+      return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+    }));
+    for (const box of boxes) {
+      expect(box.left).toBeGreaterThanOrEqual(0);
+      expect(box.right).toBeLessThanOrEqual(width + 1);
+    }
+    for (let index = 1; index < boxes.length; index += 1) {
+      const previous = boxes[index - 1]!;
+      const current = boxes[index]!;
+      expect(current.left >= previous.right - 1 || current.top >= previous.bottom - 1).toBe(true);
+    }
+    await expectNoHorizontalOverflow(page);
   });
 }
