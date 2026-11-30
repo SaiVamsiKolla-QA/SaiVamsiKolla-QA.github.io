@@ -8,7 +8,7 @@
   function setMenuState(open, { restoreFocus = false } = {}) {
     if (!header || !menuButton || !menu) return;
 
-    const canOpen = !desktopQuery.matches;
+    const canOpen = header.dataset.navCompact === 'true';
     const nextOpen = Boolean(open && canOpen);
     menuButton.setAttribute('aria-expanded', String(nextOpen));
     menuButton.setAttribute('aria-label', nextOpen ? 'Close navigation menu' : 'Open navigation menu');
@@ -23,7 +23,17 @@
 
     header.dataset.navEnhanced = 'true';
     menuButton.hidden = false;
-    setMenuState(false);
+    const nav = header.querySelector('.site-nav');
+    function updateLayout() {
+      if (!nav) return;
+      const wasOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      header.dataset.navCompact = 'false';
+      menu.hidden = false;
+      header.dataset.navCompact = String(!desktopQuery.matches || nav.scrollWidth > nav.clientWidth + 1);
+      setMenuState(wasOpen);
+    }
+    updateLayout();
+    if (nav) new ResizeObserver(updateLayout).observe(nav);
 
     menuButton.addEventListener('click', () => {
       const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
@@ -53,15 +63,22 @@
       }
     });
 
-    desktopQuery.addEventListener('change', () => setMenuState(false));
+    desktopQuery.addEventListener('change', updateLayout);
   }
 
   const themeButton = document.querySelector('.theme-toggle');
   const themeColor = document.querySelector('meta[name="theme-color"]');
+  const colorScheme = document.querySelector('meta[name="color-scheme"]');
 
-  function setTheme(theme, { persist = false } = {}) {
-    const nextTheme = theme === 'dark' ? 'dark' : 'light';
+  const systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const queryTheme = new URLSearchParams(window.location.search).get('theme');
+  const hasQueryTheme = queryTheme === 'light' || queryTheme === 'dark';
+
+  function setTheme(preference, { persist = false } = {}) {
+    root.dataset.themePreference = preference;
+    const nextTheme = preference === 'system' ? (systemThemeQuery.matches ? 'dark' : 'light') : preference;
     root.dataset.theme = nextTheme;
+    if (colorScheme) colorScheme.setAttribute('content', preference === 'system' ? 'light dark' : nextTheme);
 
     if (themeButton) {
       themeButton.setAttribute('aria-pressed', String(nextTheme === 'dark'));
@@ -74,7 +91,8 @@
 
     if (persist) {
       try {
-        localStorage.setItem('theme', nextTheme);
+        if (preference === 'system') localStorage.removeItem('theme');
+        else localStorage.setItem('theme', preference);
       } catch (error) {
         // Theme persistence is an enhancement; the visible state is already updated.
       }
@@ -82,12 +100,27 @@
   }
 
   function initializeTheme() {
-    setTheme(root.dataset.theme);
+    setTheme(root.dataset.themePreference);
+    systemThemeQuery.addEventListener('change', () => {
+      if (root.dataset.themePreference === 'system') setTheme('system');
+    });
+    window.addEventListener('storage', (event) => {
+      if (hasQueryTheme || (event.key !== 'theme' && event.key !== null)) return;
+      try {
+        if (event.storageArea !== localStorage) return;
+      } catch (error) {
+        return;
+      }
+      const storedTheme = event.key === null ? null : event.newValue;
+      setTheme(storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'system');
+    });
     if (!themeButton) return;
 
     themeButton.hidden = false;
     themeButton.addEventListener('click', () => {
-      setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', { persist: true });
+      const target = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      const systemTheme = systemThemeQuery.matches ? 'dark' : 'light';
+      setTheme(target === systemTheme ? 'system' : target, { persist: true });
     });
   }
 
@@ -117,8 +150,8 @@
     });
   }
 
-  initializeNavigation();
   initializeTheme();
+  initializeNavigation();
   initializeCopyEmail();
   root.dataset.js = 'enabled';
 })();
