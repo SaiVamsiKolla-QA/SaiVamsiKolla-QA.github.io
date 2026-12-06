@@ -1,0 +1,353 @@
+EDITORIAL GOAL
+
+Review this portfolio for grammar, clarity, conciseness, consistency and natural North American English.
+
+Professional positioning:
+
+AI Quality Engineer
+Senior SDET
+AI systems quality
+API and microservice testing
+UI automation and web quality
+Testability and observability
+Failure diagnosis
+Quality engineering
+Release confidence
+
+Writing rules:
+
+Use Resume, never résumé.
+Do not use em dashes.
+Use sentence case consistently.
+Prefer short, direct sentences.
+Avoid corporate buzzwords.
+Avoid wording that sounds AI-generated or excessively polished.
+Preserve technical meaning.
+Do not invent achievements, metrics, technologies or outcomes.
+Do not exaggerate my expertise.
+Keep unfinished projects clearly described as active builds.
+Do not position me as a Guidewire specialist.
+Do not position me as a mobile or health-data testing specialist.
+UI automation is an important part of my Senior SDET profile and should remain.
+Preserve AI, API, FHIR, CI and other technical abbreviations correctly.
+Preserve official technology names such as Playwright, Python, pytest, Schemathesis, Docker, ChromaDB and DeepEval.
+Use quality engineering as a noun.
+Use test data, not test-data, in normal prose.
+Avoid vague wording such as senior test-engineering workflows.
+Do not change factual employment history.
+Do not make active projects sound production-ready.
+
+For the extracted website copy:
+
+Preserve the current wording exactly.
+Do not rewrite or improve it yourself.
+Grammarly will perform the editorial review.
+Do not include HTML tags.
+Do not include CSS.
+Do not include JavaScript.
+Do not include test code.
+Do not include accessibility attributes.
+Do not include data-testid values.
+Do not include internal engineering documentation.
+Do not include Markdown syntax such as #, ##, tables or code fences.
+
+HERO
+
+Senior SDET · AI Quality Engineer
+
+Sai Vamsi Kolla
+
+Quality engineering for AI systems, APIs, microservices and UI automation.
+
+I test how AI systems, APIs and web applications behave under realistic conditions. I design automation, model difficult data and failure paths, improve testability and use logs, traces, browser and network evidence to diagnose failures.
+
+View Resume
+
+View engineering projects
+
+Vancouver, BC, Canada. Canadian citizen. Eligible to apply for TN status for qualifying U.S. roles.
+
+LinkedIn
+
+GitHub
+
+Sai Vamsi Kolla
+
+Building confidence in complex systems
+
+EVIDENCE
+
+7+ years
+Quality engineering experience
+
+20 QA engineers
+Coordinated across distributed work
+
+Building now
+AI-native test automation frameworks
+
+WHAT I ENGINEER
+
+Engineering focus
+
+Three connected quality disciplines.
+
+Tools support the engineering story: understand behavior, test realistic system boundaries, and make failures explainable.
+
+01
+AI systems and behavioral quality
+
+I test whether AI systems understand user intent, use tools correctly, follow expected rules and produce useful results. I also test how they behave when information is missing, ambiguous or incorrect.
+
+User intent and expected behavior
+Tool-use validation
+Output quality and failure handling
+Evaluation of non-deterministic systems
+
+02
+API, microservices and realistic data
+
+I test APIs and service boundaries beyond the happy path using contracts, realistic data, integration scenarios and deliberately difficult inputs.
+
+API contracts and schema validation
+Integration and fuzz testing
+Realistic and stateful test data
+Missing, extreme and invalid inputs
+
+03
+UI automation, testability and observability
+
+I build Playwright automation around accessible semantics, reliable fixtures and diagnostic evidence instead of brittle selectors and screenshots alone.
+
+Semantic locators and reliable fixtures
+Browser, network, console, trace and logging evidence
+Accessibility and responsive validation
+Systems designed for testability
+
+BUILDING NOW
+
+Engineering projects
+
+Evidence you can inspect.
+
+Active test automation frameworks exploring AI evaluation, API quality and reliable browser automation.
+
+Active build
+qa-agent
+
+Evaluation baseline implemented
+
+Problem
+Small local language models can sound confident while producing inconsistent or unsupported testing guidance.
+
+Implemented
+A local RAG-based testing mentor with document ingestion, grounded retrieval, citation and abstention rules, automated tests and an evaluation harness. Current work focuses on improving model quality and evaluation reliability.
+
+Python
+pytest
+ChromaDB
+DeepEval
+
+View qa-agent on GitHub
+
+Active build
+fhir-contract-fuzz
+
+Contract testing foundation implemented
+
+Problem
+APIs can behave correctly with normal data but fail when requests contain missing, unusual or invalid values. These failures are difficult to discover with happy-path tests alone.
+
+Implemented
+A contract and fuzz-testing framework that automatically sends valid and unusual API inputs, validates responses and helps expose schema, validation and error-handling problems.
+
+pytest
+Schemathesis
+Pydantic
+Docker
+
+View FHIR project on GitHub
+
+Active build
+medusa-checkout-e2e
+
+CI foundation implemented
+
+Problem
+Checkout spans storefront, backend, data and third-party boundaries where timing and state make brittle UI tests easy to create.
+
+Implemented
+A Dockerized Playwright automation framework with page abstractions, controlled fixtures, readiness checks, smoke coverage, reporting and CI. Seeded cart and checkout coverage is still expanding.
+
+Playwright
+JavaScript
+Docker
+Allure
+
+View Medusa project on GitHub
+
+EXPERIENCE
+
+Experience and leadership
+
+Quality ownership across AI products, digital commerce, insurance systems and complex enterprise platforms.
+
+Recent work is organized around the systems, risks and responsibilities I owned, not a repeated resume inventory.
+
+2026 to present
+Vancouver
+
+mimik
+
+Quality Engineer
+
+Own quality engineering for a multi-agent AI product across AI behavior, APIs, microservices, data flows and end-to-end product risk.
+
+Defined the test strategy and quality process for a new AI product area.
+Built API and service automation using Schemathesis and pytest.
+Designed tests for expected AI behavior, structured outputs, difficult data and cross-service failures.
+Improved testability through logging, reporting, tracing and deterministic test data.
+
+2025 to 2026
+Vancouver
+
+HCLTech · Client: Meta
+
+Test Lead
+
+Led functional quality work for AI-assisted commerce workflows across 10–15 merchant integrations on iOS, Android, and Shopify.
+
+Coordinated the work of 20 offshore QA engineers.
+Aligned product, engineering, and QA around integration risk and release readiness.
+Supported quality decisions across multiple merchant and platform boundaries.
+
+2022 to 2024
+Edmonton
+
+Peace Hills General Insurance
+
+Senior QA Analyst
+
+Owned end-to-end quality validation across Guidewire ClaimCenter, PolicyCenter, BillingCenter and customer-facing insurance integrations.
+
+Built the team’s first Selenium and Python regression automation framework.
+Connected business rules, insurance workflows, integration behavior and release risk across high-consequence claims testing.
+Worked across functional, API, database and system integration testing.
+
+Earlier experience
+
+QA Analyst · TELUS
+2021 to 2022
+
+System integration, regression and A/B validation across 12 Agile releases.
+
+Software Engineer, QA · Accenture
+2016 to 2019
+
+Supported enterprise Guidewire implementations through UI, API, database, integration and release validation.
+
+HOW I ENGINEER QUALITY
+
+Engineering approach
+
+Four steps from intent to confidence.
+
+A concise loop for making product risk, system behavior and failure evidence understandable.
+
+01
+Understand intent and product risk
+
+Clarify what the system must accomplish and where behavior, data, integration, accessibility or reliability can fail.
+
+02
+Model realistic data and failure paths
+
+Create valid, missing, extreme, contradictory, invalid and stateful scenarios.
+
+03
+Validate contracts and behavior
+
+Check service boundaries and deterministic results, then evaluate AI behavior against clear expectations.
+
+04
+Diagnose failures and communicate confidence
+
+Connect logs, traces, browser evidence and system state to explain failures, coverage and remaining risk.
+
+CREDENTIALS
+
+Credentials
+
+Foundations that support the engineering work.
+
+Advanced automation, AI, cloud foundations, insurance systems and software engineering education.
+
+Certifications
+
+ISTQB Advanced Test Automation Engineer
+2025 · Advanced
+
+AWS Certified AI Practitioner
+2024 · Early adopter
+
+Guidewire Certified Associate
+2024 · Insurance Suite Analyst
+
+ISTQB Certified Tester
+2018 · Foundation level
+
+Education
+
+Master of Science, Internetworking Technologies
+University of Alberta · 2021
+
+Bachelor of Technology, Information Technology
+GITAM University · 2015
+
+ABOUT
+
+About
+
+Adaptability grounded in ownership.
+
+I moved from India to Canada in 2019 for my master’s degree and progressed from dishwasher to front supervisor while studying.
+
+That experience strengthened the adaptability, ownership, calm coordination and persistence I now bring to quality engineering and technical leadership.
+
+CONTACT
+
+Let’s work together
+
+Need complex systems to be testable and explainable?
+
+I bring AI systems testing, building reliable test automation, realistic test data, observability and failure diagnosis to product teams.
+
+Email
+
+saivamsikolla@gmail.com
+
+Sai Vamsi Kolla
+
+Copy email
+
+Download Resume
+
+LinkedIn
+
+GitHub
+
+Location
+Vancouver, BC
+
+Availability
+Canada and US opportunities
+
+FOOTER
+
+Sai Vamsi Kolla
+
+Senior SDET · AI Quality Engineer
+
+Static, lightweight, and designed for testability.
+
+Back to top
