@@ -8,8 +8,10 @@
     "node": "^22.22.0 || >=24.8.0"
   },
   "scripts": {
-    "test:security": "node --test tests/unit/security.test.mjs",
+    "jev": "node scripts/jev-qa.mjs",
     "test:lighthouse": "node --test tests/unit/lighthouse-lifecycle.test.mjs",
+    "test:security": "node --test tests/unit/security.test.mjs",
+    "test:jev": "node --test tests/unit/jev-qa.test.mjs",
     "start": "node scripts/serve-static.mjs",
     "validate:html": "html-validate index.html",
     "validate:assets": "node scripts/check-assets.mjs",
