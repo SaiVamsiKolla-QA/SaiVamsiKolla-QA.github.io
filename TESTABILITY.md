@@ -139,3 +139,13 @@ The development tooling requires Node `^22.22.0` or `>=24.8.0`; the CI workflow 
 ## Contributor change checklist
 
 Keep core content visible before scripts run. Use native elements and accurate accessible names for new interactions. Add stable state attributes before adding a test ID. Keep section IDs unique and update link plus traceability tests when information architecture changes. Test at all four viewport categories, both themes, keyboard-only, and without JavaScript. Do not accept a visual-baseline update until the semantic, functional, responsive, and accessibility assertions also pass.
+
+## Security boundaries
+
+The local development server serves only `index.html`, `robots.txt`, `sitemap.xml`, and files within `css/`, `js/`, `images/`, and `files/`. Hidden path components and symlink destinations outside these public paths are denied. Its default binding remains loopback; it is development tooling, not a production server.
+
+`npm run test:security` exercises public assets, HEAD responses, private and encoded paths, and symlink escapes using synthetic temporary files. CI runs this check. The HTML uses a meta Content Security Policy restricting scripts and styles to the same origin, allowing the favicon data URL, and authorizing existing inline scripts by SHA-256. Intentional inline-script edits require updating the policy hashes; the security check detects stale hashes. A meta policy cannot enforce `frame-ancestors`; production response headers are outside this repository's configuration. GitHub Actions are pinned to commit hashes and need deliberate review when updated.
+
+## Lighthouse resource cleanup
+
+`npm run test:lighthouse` executes the Lighthouse CLI body with substituted process, browser, network and report-writing dependencies. It checks readiness and Chrome-launch failures, independent cleanup attempts, preservation of an audit failure when cleanup also fails, reuse of an externally owned server, and successful report filenames. These checks exercise orchestration; they do not replace a real Lighthouse run or prove OS process termination.
