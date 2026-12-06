@@ -139,3 +139,7 @@ The development tooling requires Node `^22.22.0` or `>=24.8.0`; the CI workflow 
 ## Contributor change checklist
 
 Keep core content visible before scripts run. Use native elements and accurate accessible names for new interactions. Add stable state attributes before adding a test ID. Keep section IDs unique and update link plus traceability tests when information architecture changes. Test at all four viewport categories, both themes, keyboard-only, and without JavaScript. Do not accept a visual-baseline update until the semantic, functional, responsive, and accessibility assertions also pass.
+
+## Lighthouse resource cleanup
+
+`npm run test:lighthouse` executes the Lighthouse CLI body with substituted process, browser, network and report-writing dependencies. It checks readiness and Chrome-launch failures, independent cleanup attempts, preservation of an audit failure when cleanup also fails, reuse of an externally owned server, and successful report filenames. These checks exercise orchestration; they do not replace a real Lighthouse run or prove OS process termination.

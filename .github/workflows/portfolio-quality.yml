@@ -35,6 +35,9 @@ jobs:
       - name: Install Chromium for pull-request gates
         run: npx playwright install chromium
 
+      - name: Test Lighthouse resource cleanup
+        run: npm run test:lighthouse
+
       - name: Validate HTML
         run: npm run validate:html
 

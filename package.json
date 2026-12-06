@@ -8,6 +8,7 @@
     "node": "^22.22.0 || >=24.8.0"
   },
   "scripts": {
+    "test:lighthouse": "node --test tests/unit/lighthouse-lifecycle.test.mjs",
     "start": "node scripts/serve-static.mjs",
     "validate:html": "html-validate index.html",
     "validate:assets": "node scripts/check-assets.mjs",

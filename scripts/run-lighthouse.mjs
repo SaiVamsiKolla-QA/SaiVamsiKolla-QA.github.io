@@ -28,15 +28,6 @@ async function waitForSite() {
   throw new Error(`Static site did not become available at ${siteUrl}`);
 }
 
-let server;
-if (!(await siteIsAvailable())) {
-  server = spawn(process.execPath, ['scripts/serve-static.mjs'], {
-    cwd: new URL('..', import.meta.url),
-    stdio: 'ignore',
-  });
-  await waitForSite();
-}
-
 const profiles = [
   {
     name: 'desktop',
@@ -62,8 +53,18 @@ const profiles = [
 const failures = [];
 const baseline = { generatedAt: new Date().toISOString(), profiles: {} };
 let chrome;
+let server;
+let runFailed = false;
 
 try {
+  if (!(await siteIsAvailable())) {
+    server = spawn(process.execPath, ['scripts/serve-static.mjs'], {
+      cwd: new URL('..', import.meta.url),
+      stdio: 'ignore',
+    });
+    await waitForSite();
+  }
+
   chrome = await launch({
     chromePath: chromium.executablePath(),
     chromeFlags: ['--headless=new', '--no-sandbox', '--disable-gpu'],
@@ -120,7 +121,35 @@ try {
     for (const failure of failures) console.error(`- ${failure}`);
     process.exitCode = 1;
   }
+} catch (error) {
+  runFailed = true;
+  throw error;
 } finally {
-  if (chrome) await chrome.kill();
-  if (server) server.kill('SIGTERM');
+  // Every owned resource gets a cleanup attempt, even if an earlier release fails.
+  const cleanupErrors = [];
+  if (chrome) {
+    try {
+      await chrome.kill();
+    } catch (error) {
+      cleanupErrors.push(error);
+    }
+  }
+  if (server) {
+    try {
+      server.kill('SIGTERM');
+    } catch (error) {
+      cleanupErrors.push(error);
+    }
+  }
+
+  if (cleanupErrors.length > 0) {
+    if (runFailed) {
+      // Keep the original startup/audit error primary while exposing cleanup failures.
+      for (const error of cleanupErrors) console.error('Lighthouse cleanup failed:', error);
+    } else if (cleanupErrors.length === 1) {
+      throw cleanupErrors[0];
+    } else {
+      throw new AggregateError(cleanupErrors, 'Lighthouse resource cleanup failed');
+    }
+  }
 }
