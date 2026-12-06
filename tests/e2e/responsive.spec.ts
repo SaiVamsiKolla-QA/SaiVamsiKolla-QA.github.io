@@ -20,7 +20,7 @@ for (const width of [1440, 390]) {
     const originalSizes = await headings.evaluateAll((elements) => elements.map((element) =>
       Number.parseFloat(getComputedStyle(element).fontSize),
     ));
-    await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
     const scaled = await headings.evaluateAll((elements) => elements.map((element) => ({
       size: Number.parseFloat(getComputedStyle(element).fontSize),
       width: element.getBoundingClientRect().width,
@@ -156,7 +156,7 @@ for (const width of [1079, 1080, 1081, 1200, 1440]) {
   test(`RESP-001 navigation fits at 200% text size around the breakpoint at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await openPortfolio(page, { theme: 'light' });
-    await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
     const trigger = page.getByRole('button', { name: 'Open navigation menu' });
     if (await trigger.isVisible()) {
       await trigger.click();
