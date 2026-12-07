@@ -10,6 +10,32 @@ const viewports = [
   { name: 'smallest-mobile', width: 320, height: 568 },
 ] as const;
 
+for (const viewport of [{ width: 667, height: 375 }, { width: 844, height: 390 }]) {
+  test(`RESP-001 compact menu keeps its final controls reachable at ${viewport.width}x${viewport.height}`, async ({ page }, testInfo) => {
+    annotateRequirements(testInfo, 'RESP-001', 'NAV-002', 'THEME-001');
+    await page.setViewportSize(viewport);
+    await openPortfolio(page, { theme: 'light' });
+    await page.getByRole('button', { name: 'Open navigation menu' }).click();
+
+    const menu = page.getByTestId('mobile-navigation');
+    const bounds = await menu.boundingBox();
+    expect(bounds).not.toBeNull();
+    expect(bounds!.y).toBeGreaterThanOrEqual(0);
+    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(viewport.height);
+
+    await menu.hover();
+    await page.mouse.wheel(0, 600);
+    const theme = menu.getByRole('button', { name: 'Switch to dark theme' });
+    await expect(theme).toBeInViewport({ ratio: 1 });
+    await expect(menu.getByRole('link', { name: 'View Resume' })).toBeInViewport({ ratio: 1 });
+    await theme.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Open navigation menu' })).toBeFocused();
+  });
+}
+
 for (const width of [1440, 390]) {
   test(`RESP-001 headings, supporting copy and controls grow and wrap at 200% text size at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

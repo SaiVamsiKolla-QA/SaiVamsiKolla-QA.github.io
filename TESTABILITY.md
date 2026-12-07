@@ -17,7 +17,7 @@ Pull-request gates use Chromium desktop plus one emulated Chromium mobile profil
 | Tablet | 768 × 1024 | Compact navigation and single-column project flow |
 | Mobile | 390 × 844 | Compact navigation, safe wrapping, and 20 px edge spacing |
 
-Responsive tests assert geometry and overflow; screenshots are supporting evidence, not the only oracle.
+Responsive tests assert geometry and overflow; screenshots are supporting evidence, not the only oracle. On short landscape screens, the open compact menu stays within the viewport and scrolls internally so every destination and theme control remains reachable.
 
 Headings use balanced wrapping and fluid sizes with font-relative components. Responsive checks also enlarge the root text size to 200% at desktop and mobile widths to verify heading, supporting-copy and control growth and wrapping; this simulation does not replace real browser zoom or OS text-scaling review.
 
@@ -33,7 +33,7 @@ Future changes should preserve the behavior and accessible meaning, not exact wr
 | --- | --- | --- |
 | Compact navigation | Closed/open, desktop/compact | Trigger `aria-expanded`, accessible action name, menu `hidden`, and visible state agree. Inline navigation is used only when the row fits; compact mode also applies when enlarged text exceeds the available width. Returning to inline navigation resets stale open state. |
 | Theme toggle | Light/dark | Root `data-theme`, toggle `aria-pressed`, accessible action name, theme-color metadata, and stored preference agree. |
-| Copy email | Hidden/available/success/failure | The control is exposed only when the modern Clipboard API is available. The email address and mail link remain usable without it. Success and failure feedback is announced politely. |
+| Copy email | Hidden/available/success/failure | The control is exposed only when the modern Clipboard API is available. The email address and mail link remain usable without it. Success and failure feedback is visible and announced politely. |
 
 Theme changes stored in another tab synchronize the current tab, including color-scheme metadata and the toggle action. Clearing the stored preference in another tab restores the current system theme. Without a stored override, OS theme changes update the page. Toggling to the system’s current scheme removes the stored override; explicit overrides survive later OS changes. Valid theme query parameters control initialization and ignore cross-tab preference changes. Blocked storage must not prevent rendering or manual theme changes.
 
@@ -44,6 +44,7 @@ Theme changes stored in another tab synchronize the current tab, including color
 - Escape closes the compact menu and returns focus to its trigger.
 - Focus can move from the trigger into the open menu in document order.
 - Choosing a menu destination closes the compact menu.
+- The home logo and footer Back to top links return a scrolled page to the document start.
 - Every interactive control has a clearly visible focus indicator.
 
 ## 7. Accessibility expectations

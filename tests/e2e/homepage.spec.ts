@@ -220,6 +220,8 @@ test('CONTACT-001 email remains visible and copy feedback handles Clipboard API 
     });
     await copyButton.click();
     await expect(status).toHaveText('Email address copied to clipboard.');
+    await expect(status).toBeVisible();
+    await expect(status).toHaveCSS('clip', 'auto');
     expect(await page.evaluate(() => (window as typeof window & { copiedEmail?: string }).copiedEmail)).toBe('saivamsikolla@gmail.com');
   });
 
@@ -232,5 +234,7 @@ test('CONTACT-001 email remains visible and copy feedback handles Clipboard API 
     });
     await copyButton.click();
     await expect(status).toHaveText('Could not copy the email address. Select and copy it manually.');
+    await expect(status).toBeVisible();
+    await expect(status).toHaveCSS('clip', 'auto');
   });
 });

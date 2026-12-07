@@ -1,5 +1,21 @@
 import { annotateRequirements, expect, openPortfolio, test } from '../helpers/fixtures';
 
+test('NAV-001 home and footer links return a scrolled page to its start', async ({ page }, testInfo) => {
+  annotateRequirements(testInfo, 'NAV-001', 'LINK-001');
+  await openPortfolio(page);
+
+  await page.getByRole('link', { name: 'Back to top', exact: true }).click();
+  await expect(page).toHaveURL(/#top$/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+
+  await page.locator('#contact').scrollIntoViewIfNeeded();
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await page.getByRole('link', { name: 'Sai Vamsi Kolla home' }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+});
+
 test('NAV-001 LINK-001 desktop navigation targets unique existing sections without wrapping', async ({ page }, testInfo) => {
   annotateRequirements(testInfo, 'NAV-001', 'LINK-001');
   test.skip(testInfo.project.name.startsWith('mobile-'), 'Desktop navigation geometry is covered by desktop browser projects.');
