@@ -200,12 +200,11 @@ for (const width of [1079, 1080, 1081, 1200, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await openPortfolio(page, { theme: 'light' });
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
-    const trigger = page.getByRole('button', { name: 'Open navigation menu' });
-    if (await trigger.isVisible()) {
-      await trigger.click();
-      await expect(page.getByRole('navigation', { name: 'Primary navigation' })).toBeVisible();
-    }
+    // ResizeObserver switches to compact navigation asynchronously at these widths.
+    await page.getByRole('button', { name: 'Open navigation menu' }).click();
+    await expect(page.getByTestId('mobile-navigation')).toBeVisible();
     const links = page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link');
+    await expect(links).toHaveCount(7);
     const boxes = await links.evaluateAll((elements) => elements.map((element) => {
       const rect = element.getBoundingClientRect();
       return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
