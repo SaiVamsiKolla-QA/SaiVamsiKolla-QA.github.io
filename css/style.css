@@ -811,16 +811,13 @@ h3 {
 }
 
 .earlier-experience div p:first-child {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
   margin-bottom: 0.55rem;
   color: var(--text);
 }
 
 .earlier-experience span {
-  flex: 0 0 auto;
+  display: block;
+  margin-top: 0.25rem;
   color: var(--text-subtle);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.72rem;
@@ -1365,12 +1362,6 @@ h3 {
 
   .approach-flow li {
     min-height: 0;
-  }
-
-  .earlier-experience div p:first-child {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.25rem;
   }
 
   .contact-panel {

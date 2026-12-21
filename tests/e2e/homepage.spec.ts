@@ -49,31 +49,31 @@ test('CONTENT-001 ASSET-001 homepage exposes the core recruiter path', async ({ 
     const evidenceItems = page.locator('.capability-strip li');
 
     await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Sai Vamsi Kolla');
-    await expect(hero.getByRole('link', { name: 'Contact Sai' })).toHaveAttribute('href', '#contact');
+    await expect(hero.getByRole('link', { name: 'Contact Sai Vamsi Kolla', exact: true })).toHaveAttribute('href', '#contact');
     await expect(hero.getByRole('link', { name: 'Explore projects' })).toHaveAttribute('href', '#building');
     await expect(hero.locator('.hero-lead')).toHaveText(
-      'I test AI systems and multi-agent workflows. I check whether agents follow instructions, use the right tools and handle missing information. When something goes wrong, I use traces to find out why.',
+      'I test AI agents and the services they rely on. I check whether agents follow instructions, use the right tools and handle missing data. I also investigate where automated scores disagree with human evaluations.',
     );
     await expect(evidenceItems).toHaveCount(3);
     await expect(evidenceItems.locator('strong')).toHaveText([
-      '7+ years',
-      '20 QA engineers',
-      '10–15 merchant integrations',
+      '8+ years',
+      '20 QA analysts',
+      '40% to 5%',
     ]);
     await expect(evidenceItems.locator('span')).toHaveText([
       'In quality engineering',
       'Coordinated at HCLTech',
-      'AI-assisted commerce testing',
+      'Average gap between automated scores and human evaluations at HCLTech',
     ]);
     const evidenceText = await page.locator('.capability-strip').innerText();
     expect(evidenceText).not.toMatch(/Quality engineering experience|Coordinated across distributed work|AI-native test automation frameworks|10–15 integrations|3 active builds|AI product quality/i);
     await expect(hero.locator('.availability')).toHaveText(
-      'Vancouver, BC, Canada. Canadian citizen. Eligible to apply for TN status for qualifying U.S. roles.',
+      'Burnaby, BC, Canada. Canadian citizen. Eligible to apply for TN status for qualifying U.S. roles.',
     );
     expect(await page.locator('body').innerText()).not.toMatch(/eligible to work in (?:the )?US\s*\(TN visa\)/i);
 
     const capabilityHeadings = [
-      'AI systems and agentic workflows',
+      'AI agents and LLM evaluation',
       'API, microservices and realistic data',
       'UI automation, testability and observability',
     ];
@@ -90,8 +90,19 @@ test('CONTENT-001 ASSET-001 homepage exposes the core recruiter path', async ({ 
     const restrictedPositioning = /Mobile and (?:Health-Data|health data) Quality|Mobile validation|Health data and device workflows|HealthKit ingestion|BLE-connected workflows|mobile testing specialist|health data testing specialist/i;
     expect(await hero.innerText()).not.toMatch(restrictedPositioning);
     expect(await expertise.innerText()).not.toMatch(restrictedPositioning);
-    expect(await currentRole.innerText()).not.toMatch(/mobile|health|HealthKit|BLE|wearable|device synchronization/i);
-    await expect(currentRole).toContainText('I lead test strategy for a multi-agent AI product at mimik, covering agent behavior, structured outputs and the APIs that connect services.');
+    expect(await currentRole.innerText()).not.toMatch(/mobile|\bBLE\b|wearable|device synchronization/i);
+    await expect(currentRole.getByRole('heading', { name: 'AI Quality Engineer', exact: true })).toBeVisible();
+    await expect(currentRole).toContainText('HealthKit data ingestion to AI agent responses');
+    await expect(currentRole).toContainText('I’m developing LLM evaluations with Promptfoo and golden datasets');
+    await expect(currentRole).toContainText('targeting 35 microservices');
+    await expect(page.locator('.experience-meta span:first-child')).toHaveText([
+      'Mar 2026 to present', 'Aug 2025 to Feb 2026', 'Nov 2022 to Jul 2025',
+    ]);
+    const checkoutRole = page.locator('.experience-item', { hasText: 'HCLTech' });
+    await expect(checkoutRole).toContainText('Compared automated scores with human evaluations');
+    await expect(checkoutRole).toContainText('helping reduce the average accuracy gap from 40% to 5%');
+    await expect(page.locator('.earlier-experience')).toContainText('Bank of America');
+    await expect(page.locator('.earlier-experience')).toContainText('12 Agile sprints');
 
     const visiblePageText = await page.locator('body').innerText();
     expect(visiblePageText).not.toMatch(/behavioral obligations|agent obligations/i);
@@ -123,8 +134,9 @@ test('CONTENT-001 ASSET-001 homepage exposes the core recruiter path', async ({ 
     for (const technology of ['Selenium', 'Python']) {
       await expect(peaceHillsRole).toContainText(technology);
     }
+    await expect(peaceHillsRole.getByRole('heading', { name: 'Claims QA Lead' })).toBeVisible();
     await expect(peaceHillsRole).toContainText(
-      'At Peace Hills, I tested insurance workflows across Guidewire ClaimCenter, PolicyCenter and BillingCenter, including the APIs and integrations connecting them to other systems.',
+      'Led test planning for Guidewire ClaimCenter integrations with PolicyCenter, BillingCenter, Unit4 payments and external vendors.',
     );
     await expect(projects.getByText('Active build', { exact: true })).toHaveCount(2);
 
@@ -153,11 +165,11 @@ test('CONTENT-001 ASSET-001 homepage exposes the core recruiter path', async ({ 
     await expect(page).toHaveTitle('Sai Vamsi Kolla | Senior SDET · AI Quality Engineer');
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       'content',
-      'Sai Vamsi Kolla, Senior SDET and AI Quality Engineer specializing in AI systems and agentic testing, tool use, API automation and failure analysis.',
+      'Sai Vamsi Kolla, Senior SDET and AI Quality Engineer specializing in AI systems, agentic testing, LLM evaluation and API automation.',
     );
     await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
       'content',
-      'How I test AI agents, evaluate their answers and trace failures across tools, APIs and services.',
+      'How I test AI agents, compare automated scores with human evaluations and trace failures across APIs and services.',
     );
   });
 
@@ -195,10 +207,10 @@ test('CONTACT-001 email remains visible and copy feedback handles Clipboard API 
     await expect(copyButton).toHaveAttribute('aria-describedby', 'copy-email-status');
     await expect(status).toHaveAttribute('aria-live', 'polite');
     await expect(page.getByRole('list', { name: 'Professional links' }).getByRole('link')).toHaveCount(3);
-    await expect(page.locator('.contact-details')).toContainText('Vancouver, BC');
+    await expect(page.locator('.contact-details')).toContainText('Burnaby, BC');
     await expect(page.locator('.contact-details')).toContainText('Canada and US opportunities');
     await expect(page.locator('.contact-intro > p:not(.eyebrow)')).toHaveText(
-      'Vancouver, BC, Canada',
+      'Burnaby, BC, Canada',
     );
   });
 

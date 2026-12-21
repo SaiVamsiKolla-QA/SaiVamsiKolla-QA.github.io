@@ -44,7 +44,7 @@ Name and H1:
 
 Supporting copy:
 
-> I test AI systems and multi-agent workflows. I check whether agents follow instructions, use the right tools and handle missing information. When something goes wrong, I use traces to find out why.
+> I test AI agents and the services they rely on. I check whether agents follow instructions, use the right tools and handle missing data. I also investigate where automated scores disagree with human evaluations.
 
 Primary CTA:
 
@@ -56,19 +56,19 @@ Secondary CTA:
 
 Availability:
 
-> Vancouver, BC, Canada. Canadian citizen. Eligible to apply for TN status for qualifying U.S. roles.
+> Burnaby, BC, Canada. Canadian citizen. Eligible to apply for TN status for qualifying U.S. roles.
 
 Professional links:
 
 - GitHub: <https://github.com/SaiVamsiKolla-QA>
 - LinkedIn: <https://www.linkedin.com/in/saivamsi-kolla/>
-- Contact Sai → `#contact`
+- Contact Sai Vamsi Kolla → `#contact`
 
 ## Evidence strip
 
-- **7+ years:** In quality engineering
-- **20 QA engineers:** Coordinated at HCLTech
-- **10–15 merchant integrations:** AI-assisted commerce testing
+- **8+ years:** In quality engineering
+- **20 QA analysts:** Coordinated at HCLTech
+- **40% to 5%:** Average gap between automated scores and human evaluations at HCLTech
 
 No defect counts belong in this strip.
 
@@ -99,40 +99,42 @@ Both entries use the status **Active build** plus a concise maturity label.
 
 ## Experience
 
-### Quality Engineer · mimik
+### AI Quality Engineer · mimik
 
-**Vancouver · 2026 to present**
+**Vancouver · Mar 2026 to present**
 
-I lead test strategy for a multi-agent AI product at mimik, covering agent behavior, structured outputs and the APIs that connect services.
+I established the test strategy, automation architecture and release checks for an AI-powered digital health application at mimik.
 
-- Defined expected behavior for a new AI product area and designed tests for difficult inputs and cross-service failures.
-- Built automated API and service checks with Schemathesis and pytest.
-- Used deterministic test data, logs and traces to investigate where a workflow broke down.
+- I’m developing LLM evaluations with Promptfoo and golden datasets to check response correctness, consistency and adherence to expected agent behavior.
+- Built a Python framework with pytest and Schemathesis for contract and property-based testing across services, from HealthKit data ingestion to AI agent responses.
+- Created reusable workflows with Claude Code and Codex to turn requirements and OpenAPI specifications into test strategies and automated checks.
+- I’m building a Playwright and JavaScript API framework targeting 35 microservices.
+- Worked with engineers and data scientists to validate model integration and investigate production issues. Reviewed open defects and test results for release sign-off.
 
-### Test Lead · HCLTech, client Meta
+### Test Lead · HCLTech · Client: Meta
 
-**Vancouver · 2025 to 2026**
+**Vancouver · Aug 2025 to Feb 2026**
 
-Led functional quality work for AI-assisted commerce workflows across 10–15 merchant integrations on iOS, Android, and Shopify.
+Led testing for AI-assisted checkout across iOS, Android and Shopify, checking autonomous agent behavior and investigating checkout failures.
 
-- Coordinated the work of 20 offshore QA engineers.
-- Aligned product, engineering, and QA around integration risk and release readiness.
-- Supported quality decisions across multiple merchant and platform boundaries.
+- Compared automated scores with human evaluations and investigated discrepancies, helping reduce the average accuracy gap from 40% to 5%.
+- Coordinated 20 QA analysts across a distributed team and prioritized daily testing by risk and capacity.
+- Designed and reviewed end-to-end checkout tests and worked with developers to trace failures to their source.
 
-### Senior QA Analyst · Peace Hills General Insurance
+### Claims QA Lead · Peace Hills General Insurance
 
-**Edmonton · 2022 to 2024**
+**Edmonton · Nov 2022 to Jul 2025**
 
-At Peace Hills, I tested insurance workflows across Guidewire ClaimCenter, PolicyCenter and BillingCenter, including the APIs and integrations connecting them to other systems.
+Led test planning for Guidewire ClaimCenter integrations with PolicyCenter, BillingCenter, Unit4 payments and external vendors.
 
-- Built the team’s first Selenium and Python regression automation framework.
-- Worked across API, database, integration and functional testing.
-- Tested complex claims and insurance workflows across connected systems.
+- Managed a team of 20 QA professionals across Canada and India.
+- Verified that policy and claims data stayed consistent across systems and customer portals.
+- Built and maintained a Python, Selenium and Behave suite that cut regression execution time by 10%.
 
 ### Earlier experience
 
-- **QA Analyst · TELUS · 2021 to 2022:** System integration, regression and A/B validation across 12 Agile releases.
-- **Software Engineer, QA · Accenture · 2016 to 2019:** Supported enterprise Guidewire implementations through UI, API, database, integration and release validation.
+- **QA Analyst · TELUS · Sep 2021 to Nov 2022 · Edmonton:** Ran system integration and A/B tests across 12 Agile sprints and reduced automated regression time by 30%.
+- **Software Engineer, QA · Accenture · Mar 2016 to Aug 2019 · India:** Led QA for three Bank of America migration projects, combining Selenium UI automation in Java with API tests and SQL checks.
 
 ## What I engineer
 
@@ -144,17 +146,17 @@ Introduction:
 
 > I test the agent’s decisions, the services it calls and the result the user sees.
 
-### AI systems and agentic workflows
+### AI agents and LLM evaluation
 
 Plain-language explanation:
 
-> A request can have several valid answers. I check which actions are appropriate, what evidence supports the response and how the agent handles incomplete or conflicting information.
+> A request can have several valid answers. I compare agent behavior with the user’s intent and review cases where automated checks and human reviewers disagree.
 
 Evidence areas:
 
 - User intent and expected behavior
 - Tool-use validation
-- Output quality and failure handling
+- Response correctness and consistency
 - Testing non-deterministic systems
 
 ### API, microservices and realistic data
@@ -202,10 +204,10 @@ Introduction:
 
 ### Certifications
 
-- ISTQB Advanced Test Automation Engineer, 2025, Advanced
+- ISTQB Advanced Test Automation Engineer, June 2025, CT-TAE
 - AWS Certified AI Practitioner, 2024, Early adopter
 - Guidewire Certified Associate, 2024, Insurance Suite Analyst
-- ISTQB Certified Tester, 2018, Foundation level
+- ISTQB Certified Tester, 2018, Foundation level (CTFL)
 
 ### Education
 
@@ -226,7 +228,7 @@ Heading:
 
 Supporting copy:
 
-> Vancouver, BC, Canada
+> Burnaby, BC, Canada
 
 Primary action:
 
@@ -240,7 +242,7 @@ Supporting links:
 
 Location and availability:
 
-- **Location:** Vancouver, BC
+- **Location:** Burnaby, BC
 - **Availability:** Canada and US opportunities
 
 ## Footer
@@ -253,10 +255,10 @@ Location and availability:
 ## Metadata
 
 - Page title: `Sai Vamsi Kolla | Senior SDET · AI Quality Engineer`
-- Meta description: `Sai Vamsi Kolla, Senior SDET and AI Quality Engineer specializing in AI systems and agentic testing, tool use, API automation and failure analysis.`
+- Meta description: `Sai Vamsi Kolla, Senior SDET and AI Quality Engineer specializing in AI systems, agentic testing, LLM evaluation and API automation.`
 - Canonical URL: `https://saivamsikolla-qa.github.io/`
 - Open Graph title: `Sai Vamsi Kolla | Senior SDET · AI Quality Engineer`
-- Open Graph and Twitter description: `How I test AI agents, evaluate their answers and trace failures across tools, APIs and services.`
+- Open Graph and Twitter description: `How I test AI agents, compare automated scores with human evaluations and trace failures across APIs and services.`
 - Open Graph and Twitter image: `images/social-preview.jpg`
 - Twitter card: `summary_large_image`
 - JSON-LD: Person profile using only the public name, role, portfolio URL, portrait, email, location, GitHub, and LinkedIn details above.
