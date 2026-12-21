@@ -7,16 +7,28 @@ test('CONTENT-002 active projects disclose concise maturity and implemented evid
   await openPortfolio(page);
   const projects = page.locator('[data-project-status="active-build"]');
 
-  await test.step('Verify all three active builds use the focused disclosure structure', async () => {
-    await expect(projects).toHaveCount(3);
+  await test.step('Verify both active builds identify their maturity, evidence and repositories', async () => {
+    await expect(projects).toHaveCount(2);
     for (const project of await projects.all()) {
       await expect(project.getByText('Active build', { exact: true })).toBeVisible();
-      await expect(project.locator('dt', { hasText: 'Problem' })).toHaveCount(1);
-      await expect(project.locator('dt', { hasText: 'Implemented' })).toHaveCount(1);
-      await expect(project.locator('dt')).toHaveCount(2);
       await expect(project.locator('.maturity-label')).toBeVisible();
-      await expect(project.getByRole('link', { name: /GitHub/i })).toHaveAttribute('href', /^https:\/\/github\.com\/SaiVamsiKolla-QA\//);
     }
+
+    const agent = projects.first();
+    await expect(agent.getByRole('link', { name: 'Read the qa-agent evaluation results' })).toHaveAttribute('href', 'https://github.com/SaiVamsiKolla-QA/qa-agent/blob/main/RESULTS.md');
+    await expect(agent.locator('.maturity-label')).toHaveText('Evaluation baseline · April 2026');
+    await expect(agent.locator('dt')).toHaveText(['Terminology', 'Concept']);
+    await expect(agent.locator('dd')).toHaveText(['Used the expected term', 'Missed the relationship between a changed input and the expected output']);
+
+    const skills = projects.last();
+    await expect(skills.getByRole('link', { name: 'View QA skills on GitHub' })).toHaveAttribute('href', 'https://github.com/SaiVamsiKolla-QA/QA-MICROSERVICE-SKILLS');
+    await expect(skills.locator('.maturity-label')).toHaveText('Runnable Orders example included');
+    await expect(skills.locator('dt')).toHaveText(['Design', 'Automate', 'Review']);
+    await expect(skills.locator('dd')).toHaveText([
+      'Compare API contracts and select regression cases',
+      'Turn approved cases into Playwright tests',
+      'Check assertions and investigate failures',
+    ]);
   });
 
   await test.step('Verify high-visibility positioning avoids prohibited or unsupported claims', async () => {

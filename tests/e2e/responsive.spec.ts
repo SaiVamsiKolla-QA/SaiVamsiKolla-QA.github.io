@@ -42,7 +42,7 @@ for (const width of [1440, 390]) {
     await openPortfolio(page, { theme: 'light' });
     // Screen-reader-only headings intentionally use a clipped 1px box.
     const headings = page.getByRole('main').getByRole('heading').and(page.locator(':not(.visually-hidden)'))
-      .or(page.locator('.hero-positioning, .hero-lead, main a:visible, main button:visible'));
+      .or(page.locator('.hero .eyebrow, .hero-lead, main a:visible, main button:visible'));
     const originalSizes = await headings.evaluateAll((elements) => elements.map((element) =>
       Number.parseFloat(getComputedStyle(element).fontSize),
     ));
@@ -72,7 +72,7 @@ for (const viewport of viewports) {
     await test.step('Verify primary content and controls remain visible', async () => {
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await expect(page.getByTestId('hero-primary-action')).toBeVisible();
-      await expect(page.getByRole('heading', { name: 'Building now', exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Engineering projects', exact: true })).toBeVisible();
 
       const header = page.getByTestId('site-header');
       const main = page.getByRole('main');
@@ -100,6 +100,23 @@ for (const viewport of viewports) {
           .filter(({ left, right }) => left < -1 || right > window.innerWidth + 1),
       );
       expect(outOfBounds, 'Interactive controls and content cards should stay within the viewport').toEqual([]);
+    });
+
+    await test.step('Verify both project examples align beside or below their descriptions', async () => {
+      const projects = page.getByTestId('building-project-list').getByRole('article');
+      await expect(projects).toHaveCount(2);
+      for (const project of await projects.all()) {
+        const description = await project.getByRole('heading').boundingBox();
+        const example = await project.locator('.evaluation').boundingBox();
+        expect(description).not.toBeNull();
+        expect(example).not.toBeNull();
+        if (viewport.width <= 900) {
+          const link = await project.getByRole('link').boundingBox();
+          expect(example!.y).toBeGreaterThanOrEqual(link!.y + link!.height);
+        } else {
+          expect(example!.x).toBeGreaterThanOrEqual(description!.x + description!.width);
+        }
+      }
     });
 
     await test.step('Verify the three evidence items remain balanced', async () => {
@@ -131,7 +148,7 @@ for (const viewport of viewports) {
       }
     });
 
-    if (viewport.width <= 360) {
+    if (viewport.width <= 480) {
       await test.step('Verify narrow-screen actions stack and remain operable', async () => {
         const heroButtons = page.locator('.hero-actions .button');
         await expect(heroButtons).toHaveCount(2);
@@ -149,7 +166,7 @@ for (const viewport of viewports) {
         await page.keyboard.press('Escape');
         await expect(page.getByTestId('mobile-navigation')).toBeHidden();
 
-        const emailLink = page.locator('#contact').getByRole('link', { name: 'Sai Vamsi Kolla', exact: true });
+        const emailLink = page.locator('#contact').getByRole('link', { name: 'Email Sai at saivamsikolla@gmail.com', exact: true });
         const copyButton = page.getByRole('button', { name: 'Copy email' });
         await expect(emailLink).toBeVisible();
         await expect(copyButton).toBeVisible();

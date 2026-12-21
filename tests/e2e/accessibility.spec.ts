@@ -187,7 +187,7 @@ test('A11Y-006 compact navigation icon and keyboard focus survive forced colors'
       }
     }
     await page.keyboard.press('Tab');
-    const link = page.getByRole('link', { name: 'Expertise', exact: true });
+    const link = page.getByRole('link', { name: 'Projects', exact: true });
     await expect(link).toBeFocused();
     expect(await link.evaluate((element) => getComputedStyle(element).outlineStyle)).toBe('solid');
     await page.keyboard.press('Escape');

@@ -12,7 +12,7 @@ Pull-request gates use Chromium desktop plus one emulated Chromium mobile profil
 
 | Category | Representative automated size | Layout expectation |
 | --- | --- | --- |
-| Wide desktop | 1440 × 900 | Three-column content and inline navigation |
+| Wide desktop | 1440 × 900 | Three evidence columns, two stacked projects with side-by-side descriptions and examples and inline navigation |
 | Small desktop | 1024 × 768 | Compact navigation and two-column content where useful |
 | Tablet | 768 × 1024 | Compact navigation and single-column project flow |
 | Mobile | 390 × 844 | Compact navigation, safe wrapping, and 20 px edge spacing |
@@ -42,7 +42,7 @@ Theme changes stored in another tab synchronize the current tab, including color
 - The skip link is the first focusable control and moves focus to `#main-content`.
 - Enter and Space operate native buttons and links.
 - Escape closes the compact menu and returns focus to its trigger.
-- Focus can move from the trigger into the open menu in document order.
+- Focus can move from the trigger into the open menu in document order, starting with Projects.
 - Choosing a menu destination closes the compact menu.
 - The home logo and footer Back to top links return a scrolled page to the document start.
 - Every interactive control has a clearly visible focus indicator.

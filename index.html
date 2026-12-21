@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ctS7U+UNTk10/oc2OPjLl1m8KbF+G3ebtykQ3xJlW1k=' 'sha256-WlIeilV+p8ehvjKcbPconJjNDmhCLcn3ZvrU8pMYqYI=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DhMCdjNL5cv3HDw69Gcxxph39J8JCxoGZVw9SYXOzvA=' 'sha256-WlIeilV+p8ehvjKcbPconJjNDmhCLcn3ZvrU8pMYqYI=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>Sai Vamsi Kolla | Senior SDET · AI Quality Engineer</title>
-  <meta name="description" content="Sai Vamsi Kolla is a Senior SDET and AI Quality Engineer who tests AI-agent behavior, APIs, microservices, and web applications through realistic data, automation, testability, and failure diagnosis.">
+  <meta name="description" content="Sai Vamsi Kolla, Senior SDET and AI Quality Engineer specializing in AI systems and agentic testing, tool use, API automation and failure analysis.">
   <link rel="canonical" href="https://saivamsikolla-qa.github.io/">
   <meta name="theme-color" content="#08111f">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sai Vamsi Kolla · Quality Engineering Portfolio">
   <meta property="og:title" content="Sai Vamsi Kolla | Senior SDET · AI Quality Engineer">
-  <meta property="og:description" content="Quality engineering for AI-agent behavior, APIs, microservices, and web automation, backed by realistic data and observable failure evidence.">
+  <meta property="og:description" content="How I test AI agents, evaluate their answers and trace failures across tools, APIs and services.">
   <meta property="og:url" content="https://saivamsikolla-qa.github.io/">
   <meta property="og:image" content="https://saivamsikolla-qa.github.io/images/social-preview.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Sai Vamsi Kolla, Senior SDET and AI Quality Engineer, AI systems, APIs, and automation">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sai Vamsi Kolla | Senior SDET · AI Quality Engineer">
-  <meta name="twitter:description" content="Quality engineering for AI-agent behavior, APIs, microservices, and web automation.">
+  <meta name="twitter:description" content="How I test AI agents, evaluate their answers and trace failures across tools, APIs and services.">
   <meta name="twitter:image" content="https://saivamsikolla-qa.github.io/images/social-preview.jpg">
   <meta name="twitter:image:alt" content="Sai Vamsi Kolla, Senior SDET and AI Quality Engineer, AI systems, APIs, and automation">
   <script type="application/ld+json">
@@ -31,7 +31,7 @@
       "url": "https://saivamsikolla-qa.github.io/",
       "image": "https://saivamsikolla-qa.github.io/images/profile.jpg",
       "jobTitle": "Senior SDET · AI Quality Engineer",
-      "description": "Quality engineer focused on AI-agent behavior, APIs, microservices, web automation, testability, observability, and failure diagnosis.",
+      "description": "Sai Vamsi Kolla, Senior SDET and AI Quality Engineer specializing in AI systems and agentic testing, tool use, API automation and failure analysis.",
       "email": "mailto:saivamsikolla@gmail.com",
       "sameAs": [
         "https://github.com/SaiVamsiKolla-QA",
@@ -66,7 +66,7 @@
       document.querySelector('meta[name="color-scheme"]').content = preference === 'system' ? 'light dark' : preference;
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=20260803">
+  <link rel="stylesheet" href="css/style.css?v=20261220-3">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -87,12 +87,12 @@
         <span aria-hidden="true"></span>
       </button>
       <ul class="nav-menu" id="primary-navigation" data-testid="mobile-navigation">
-        <li><a href="#expertise">Expertise</a></li>
         <li><a href="#building">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#expertise">Expertise</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a class="nav-resume" href="files/SaiVamsiKolla_Resume.pdf" target="_blank" rel="noopener noreferrer" data-testid="resume-link">View Resume</a></li>
+        <li><a class="nav-resume" href="files/SaiVamsiKolla_Resume.pdf" target="_blank" rel="noopener noreferrer" data-testid="resume-link" aria-label="View Resume (PDF), opens in a new tab">View Resume (PDF)</a></li>
         <li>
           <button
             class="theme-toggle"
@@ -116,24 +116,22 @@
         <div class="hero-copy">
           <p class="eyebrow">Senior SDET · AI Quality Engineer</p>
           <h1 id="hero-heading">Sai Vamsi Kolla</h1>
-          <p class="hero-positioning">Quality engineering for AI systems, APIs, microservices and UI automation.</p>
-          <p class="hero-lead">I test how AI systems, APIs and web applications behave under realistic conditions. I design automation, model difficult data and failure paths, improve testability and use logs, traces, browser and network evidence to diagnose failures.</p>
+          <p class="hero-lead">I test AI systems and multi-agent workflows. I check whether agents follow instructions, use the right tools and handle missing information. When something goes wrong, I use traces to find out why.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="files/SaiVamsiKolla_Resume.pdf" target="_blank" rel="noopener noreferrer" data-testid="hero-primary-action">View Resume</a>
-            <a class="button button-secondary" href="#building">View engineering projects</a>
+            <a class="button button-primary" href="files/SaiVamsiKolla_Resume.pdf" target="_blank" rel="noopener noreferrer" data-testid="hero-primary-action" aria-label="View Resume (PDF), opens in a new tab">View Resume (PDF)</a>
+            <a class="button button-secondary" href="#building">Explore projects<span aria-hidden="true"> ↓</span></a>
           </div>
           <p class="availability">Vancouver, BC, Canada. Canadian citizen. Eligible to apply for TN status for qualifying U.S. roles.</p>
           <div class="hero-links" role="group" aria-label="Professional links">
             <a href="https://www.linkedin.com/in/saivamsi-kolla/" target="_blank" rel="noopener noreferrer">LinkedIn<span aria-hidden="true"> ↗</span></a>
             <a href="https://github.com/SaiVamsiKolla-QA" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true"> ↗</span></a>
-            <a href="#contact">Sai Vamsi Kolla</a>
+            <a href="#contact">Contact Sai</a>
           </div>
         </div>
         <div class="hero-photo">
           <div class="photo-frame">
-            <img src="images/profile.jpg" alt="Portrait of Sai Vamsi Kolla" width="560" height="560" fetchpriority="high">
+            <img src="images/profile.jpg?v=20261220" alt="Portrait of Sai Vamsi Kolla" width="640" height="1013" fetchpriority="high">
           </div>
-          <p class="photo-caption"><span aria-hidden="true"></span> Building confidence in complex systems</p>
         </div>
       </div>
     </section>
@@ -142,111 +140,61 @@
       <div class="section-shell">
         <h2 class="visually-hidden" id="capability-heading">Verified engineering evidence</h2>
         <ul>
-          <li><strong>7+ years</strong> <span>Quality engineering</span></li>
-          <li><strong>20 QA engineers</strong><span>Coordinated across distributed teams</span></li>
-          <li><strong>Building now</strong><span>Test automation frameworks for AI, APIs and web apps</span></li>
+          <li><strong>7+ years</strong><span>In quality engineering</span></li>
+          <li><strong>20 QA engineers</strong><span>Coordinated at HCLTech</span></li>
+          <li><strong>10–15 merchant integrations</strong><span>AI-assisted commerce testing</span></li>
         </ul>
-      </div>
-    </section>
-
-    <section class="section" id="expertise" aria-labelledby="expertise-heading">
-      <div class="section-shell">
-        <div class="section-heading">
-          <h2 id="expertise-heading">What I engineer</h2>
-          <p>Most of my work falls into three areas: testing AI behavior, testing APIs beyond the happy path, and building reliable browser automation.</p>
-        </div>
-        <div class="expertise-grid" data-testid="capability-list">
-          <article class="expertise-card">
-            <p class="card-index" aria-hidden="true">01</p>
-            <h3>AI systems and behavioral quality</h3>
-            <p>I test whether AI systems understand user intent, use tools correctly, follow expected rules and produce useful results. I also look at what happens when information is missing, ambiguous or incorrect.</p>
-            <ul class="feature-list">
-              <li>User intent and expected behavior</li>
-              <li>Tool-use validation</li>
-              <li>Output quality and failure handling</li>
-              <li>Testing non-deterministic systems</li>
-            </ul>
-          </article>
-          <article class="expertise-card">
-            <p class="card-index" aria-hidden="true">02</p>
-            <h3>API, microservices and realistic data</h3>
-            <p>I test APIs and service boundaries beyond the happy path with realistic data, integration scenarios and deliberately difficult inputs.</p>
-            <ul class="feature-list">
-              <li>API contracts and schema validation</li>
-              <li>Integration and fuzz testing</li>
-              <li>Realistic and stateful test data</li>
-              <li>Missing, extreme and invalid inputs</li>
-            </ul>
-          </article>
-          <article class="expertise-card">
-            <p class="card-index" aria-hidden="true">03</p>
-            <h3>UI automation, testability and observability</h3>
-            <p>I use Playwright to build browser tests that are stable enough to trust in CI. When a test fails, I look at the network, console, traces and application state instead of relying on screenshots alone.</p>
-            <ul class="feature-list">
-              <li>Semantic locators and reusable fixtures</li>
-              <li>Network, console and trace debugging</li>
-              <li>Accessibility and responsive checks</li>
-              <li>CI smoke and regression tests</li>
-            </ul>
-          </article>
-        </div>
       </div>
     </section>
 
     <section class="section section-surface" id="building" aria-labelledby="building-heading">
       <div class="section-shell">
         <div class="section-heading">
-          <p class="eyebrow">Engineering projects</p>
-          <h2 id="building-heading">Building now</h2>
-          <p>These are active projects I use to build and experiment with AI, API and browser testing.</p>
+          <h2 id="building-heading">Engineering projects</h2>
         </div>
         <div class="building-grid" data-testid="building-project-list">
-          <article class="project-card" data-project-status="active-build">
-            <header class="project-header">
-              <div>
-                <p class="status-label"><span aria-hidden="true"></span> Active build</p>
-                <h3>qa-agent</h3>
-              </div>
-            </header>
-            <p class="maturity-label">Evaluation baseline implemented</p>
-            <dl class="project-details">
-              <div><dt>Problem</dt><dd>Small local language models can sound confident while producing inconsistent or unsupported testing guidance.</dd></div>
-              <div><dt>Implemented</dt><dd>I built a local RAG-based testing mentor with document ingestion, grounded retrieval, citations, abstention rules and an evaluation harness. The current work is focused on improving retrieval quality and making the evaluations more reliable.</dd></div>
-            </dl>
-            <ul class="technology-list" aria-label="Technologies"><li>Python</li><li>pytest</li><li>ChromaDB</li><li>DeepEval</li></ul>
-            <a class="text-link" href="https://github.com/SaiVamsiKolla-QA/qa-agent" target="_blank" rel="noopener noreferrer">View qa-agent on GitHub<span aria-hidden="true"> ↗</span></a>
+          <article class="featured-project" data-project-status="active-build">
+            <div>
+              <p class="status-label"><span aria-hidden="true"></span> qa-agent · <strong>Active build</strong></p>
+              <h3>Can an AI testing mentor explain the right concept?</h3>
+              <p>I built a local testing mentor that retrieves ISTQB material before answering. My evaluation suite checks for key concepts, terminology and when the model should decline to answer.</p>
+              <p>In one baseline run, the model used the term “metamorphic testing” but described automated regression testing. A terminology check alone would have missed the error.</p>
+              <a class="text-link" href="https://github.com/SaiVamsiKolla-QA/qa-agent/blob/main/RESULTS.md" target="_blank" rel="noopener noreferrer">Read the qa-agent evaluation results<span aria-hidden="true"> ↗</span></a>
+            </div>
+            <div class="evaluation">
+              <strong class="maturity-label">Evaluation baseline · April 2026</strong>
+              <p>What did the model get right?</p>
+              <dl>
+                <dt>Terminology</dt>
+                <dd>Used the expected term</dd>
+                <dt>Concept</dt>
+                <dd>Missed the relationship between a changed input and the expected output</dd>
+              </dl>
+              <small>Python · pytest · ChromaDB · DeepEval</small>
+            </div>
           </article>
 
-          <article class="project-card" data-project-status="active-build">
-            <header class="project-header">
-              <div>
-                <p class="status-label"><span aria-hidden="true"></span> Active build</p>
-                <h3>fhir-contract-fuzz</h3>
-              </div>
-            </header>
-            <p class="maturity-label">Contract testing foundation implemented</p>
-            <dl class="project-details">
-              <div><dt>Problem</dt><dd>APIs can behave correctly with normal data but fail when requests contain missing, unusual or invalid values. These failures are difficult to discover with happy-path tests alone.</dd></div>
-              <div><dt>Implemented</dt><dd>I built the first contract and fuzz-testing setup to send both normal and unusual API inputs and validate the responses. The project is now expanding into more workflow and failure scenarios.</dd></div>
-            </dl>
-            <ul class="technology-list" aria-label="Technologies"><li>pytest</li><li>Schemathesis</li><li>Pydantic</li><li>Docker</li></ul>
-            <a class="text-link" href="https://github.com/SaiVamsiKolla-QA/fhir-contract-fuzz" target="_blank" rel="noopener noreferrer">View FHIR project on GitHub<span aria-hidden="true"> ↗</span></a>
-          </article>
-
-          <article class="project-card" data-project-status="active-build">
-            <header class="project-header">
-              <div>
-                <p class="status-label"><span aria-hidden="true"></span> Active build</p>
-                <h3>medusa-checkout-e2e</h3>
-              </div>
-            </header>
-            <p class="maturity-label">CI foundation implemented</p>
-            <dl class="project-details">
-              <div><dt>Problem</dt><dd>Checkout spans storefront, backend, data and third-party boundaries where timing and state make brittle UI tests easy to create.</dd></div>
-              <div><dt>Implemented</dt><dd>I set up the Medusa application in Docker and built the first Playwright test structure around it. The project currently has reusable page abstractions, controlled test data, startup checks, smoke tests, Allure reporting and CI. I’m now expanding the cart and checkout scenarios.</dd></div>
-            </dl>
-            <ul class="technology-list" aria-label="Technologies"><li>Playwright</li><li>JavaScript</li><li>Docker</li><li>Allure</li></ul>
-            <a class="text-link" href="https://github.com/SaiVamsiKolla-QA/medusa-checkout-e2e" target="_blank" rel="noopener noreferrer">View Medusa project on GitHub<span aria-hidden="true"> ↗</span></a>
+          <article class="featured-project" data-project-status="active-build">
+            <div>
+              <p class="status-label"><span aria-hidden="true"></span> QA-MICROSERVICE-SKILLS · <strong>Active build</strong></p>
+              <h3>What does a passing API test actually prove?</h3>
+              <p>I put together reusable Codex skills for designing API checks, writing Playwright tests and reviewing what those tests verify.</p>
+              <p>The Orders example runs against a local service with synthetic data, isolated fixtures and cleanup.</p>
+              <a class="text-link" href="https://github.com/SaiVamsiKolla-QA/QA-MICROSERVICE-SKILLS" target="_blank" rel="noopener noreferrer">View QA skills on GitHub<span aria-hidden="true"> ↗</span></a>
+            </div>
+            <div class="evaluation">
+              <strong class="maturity-label">Runnable Orders example included</strong>
+              <p>How do the skills help with API testing?</p>
+              <dl>
+                <dt>Design</dt>
+                <dd>Compare API contracts and select regression cases</dd>
+                <dt>Automate</dt>
+                <dd>Turn approved cases into Playwright tests</dd>
+                <dt>Review</dt>
+                <dd>Check assertions and investigate failures</dd>
+              </dl>
+              <small>Codex · Playwright · JavaScript · Node.js</small>
+            </div>
           </article>
         </div>
       </div>
@@ -255,9 +203,7 @@
     <section class="section" id="experience" aria-labelledby="experience-heading">
       <div class="section-shell">
         <div class="section-heading">
-          <p class="eyebrow">Experience and leadership</p>
-          <h2 id="experience-heading">Quality ownership across AI products, digital commerce, insurance systems and complex enterprise platforms.</h2>
-          <p>Recent work is organized around the systems, risks and responsibilities I owned, not a repeated resume inventory.</p>
+          <h2 id="experience-heading">Experience</h2>
         </div>
         <ol class="experience-list">
           <li class="experience-item">
@@ -265,12 +211,11 @@
             <div class="experience-body">
               <p class="role-company">mimik</p>
               <h3>Quality Engineer</h3>
-              <p>Own quality engineering for a multi-agent AI product across AI behavior, APIs, microservices, data flows and end-to-end product risk.</p>
+              <p>I lead test strategy for a multi-agent AI product at mimik, covering agent behavior, structured outputs and the APIs that connect services.</p>
               <ul>
-                <li>Defined the test strategy and quality process for a new AI product area.</li>
-                <li>Built API and service automation using Schemathesis and pytest.</li>
-                <li>Designed tests for expected AI behavior, structured outputs, difficult data and cross-service failures.</li>
-                <li>Improved testability through logging, reporting, tracing and deterministic test data.</li>
+                <li>Defined expected behavior for a new AI product area and designed tests for difficult inputs and cross-service failures.</li>
+                <li>Built automated API and service checks with Schemathesis and pytest.</li>
+                <li>Used deterministic test data, logs and traces to investigate where a workflow broke down.</li>
               </ul>
             </div>
           </li>
@@ -315,18 +260,62 @@
       </div>
     </section>
 
+    <section class="section" id="expertise" aria-labelledby="expertise-heading">
+      <div class="section-shell">
+        <div class="section-heading">
+          <h2 id="expertise-heading">What I engineer</h2>
+          <p>I test the agent’s decisions, the services it calls and the result the user sees.</p>
+        </div>
+        <div class="expertise-grid" data-testid="capability-list">
+          <article class="expertise-card">
+            <p class="card-index" aria-hidden="true">01</p>
+            <h3>AI systems and agentic workflows</h3>
+            <p>A request can have several valid answers. I check which actions are appropriate, what evidence supports the response and how the agent handles incomplete or conflicting information.</p>
+            <ul class="feature-list">
+              <li>User intent and expected behavior</li>
+              <li>Tool-use validation</li>
+              <li>Output quality and failure handling</li>
+              <li>Testing non-deterministic systems</li>
+            </ul>
+          </article>
+          <article class="expertise-card">
+            <p class="card-index" aria-hidden="true">02</p>
+            <h3>API, microservices and realistic data</h3>
+            <p>I test APIs and service boundaries beyond the happy path with realistic data, integration scenarios and deliberately difficult inputs.</p>
+            <ul class="feature-list">
+              <li>API contracts and schema validation</li>
+              <li>Integration and fuzz testing</li>
+              <li>Realistic and stateful test data</li>
+              <li>Missing, extreme and invalid inputs</li>
+            </ul>
+          </article>
+          <article class="expertise-card">
+            <p class="card-index" aria-hidden="true">03</p>
+            <h3>UI automation, testability and observability</h3>
+            <p>I use Playwright to build browser tests that are stable enough to trust in CI. When a test fails, I look at the network, console, traces and application state instead of relying on screenshots alone.</p>
+            <ul class="feature-list">
+              <li>Semantic locators and reusable fixtures</li>
+              <li>Network, console and trace debugging</li>
+              <li>Accessibility and responsive checks</li>
+              <li>CI smoke and regression tests</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-approach" id="approach" aria-labelledby="approach-heading">
       <div class="section-shell">
         <div class="section-heading">
           <p class="eyebrow">Engineering approach</p>
-          <h2 id="approach-heading">Four steps from intent to confidence.</h2>
-          <p>A concise loop for making product risk, system behavior and failure evidence understandable.</p>
+          <h2 id="approach-heading">How I test an AI agent</h2>
+          <p>Take a request the agent can answer only by calling a service. What should happen if the service returns incomplete data?</p>
         </div>
         <ol class="approach-flow">
-          <li><span>01</span><h3>Understand intent and product risk</h3><p>Clarify what the system must accomplish and where behavior, data, integration, accessibility or reliability can fail.</p></li>
-          <li><span>02</span><h3>Model realistic data and failure paths</h3><p>Create valid, missing, extreme, contradictory, invalid and stateful scenarios.</p></li>
-          <li><span>03</span><h3>Validate contracts and behavior</h3><p>Check service boundaries and deterministic results, then evaluate AI behavior against clear expectations.</p></li>
-          <li><span>04</span><h3>Diagnose failures and communicate confidence</h3><p>Connect logs, traces, browser evidence and system state to explain failures, coverage and remaining risk.</p></li>
+          <li><span>01</span><h3>Define the expected outcome</h3><p>Decide what the agent can answer, what it needs to verify and when it should ask for clarification.</p></li>
+          <li><span>02</span><h3>Vary the inputs</h3><p>Start with a complete response. Then remove a required field, introduce conflicting values or simulate a service failure.</p></li>
+          <li><span>03</span><h3>Check the action and the answer</h3><p>Compare the tool call with the API contract. Check that the final answer stays within what the returned data supports.</p></li>
+          <li><span>04</span><h3>Trace the failure</h3><p>Use logs and traces to distinguish an incorrect tool call from a service error or an unsupported conclusion. Explain the remaining release risk.</p></li>
         </ol>
       </div>
     </section>
@@ -375,16 +364,14 @@
     <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
       <div class="contact-panel">
         <div class="contact-intro">
-          <p class="eyebrow">Let’s work together</p>
-          <h2 id="contact-heading">Need complex systems to be testable and explainable?</h2>
-          <p>I work on AI systems, build reliable test automation, create realistic test data and make failures easier to diagnose.</p>
+          <h2 id="contact-heading">Get in touch</h2>
+          <p>Vancouver, BC, Canada</p>
         </div>
         <section class="contact-card" aria-labelledby="contact-card-heading">
           <h3 id="contact-card-heading" class="visually-hidden">Contact details</h3>
           <p class="contact-label">Email</p>
           <div class="contact-email-tools">
-            <span class="contact-email-value">saivamsikolla@gmail.com</span>
-            <a class="contact-email-address" href="mailto:saivamsikolla@gmail.com">Sai Vamsi Kolla</a>
+            <a class="contact-email-address" href="mailto:saivamsikolla@gmail.com"><span class="visually-hidden">Email Sai at </span><span>saivamsikolla@gmail.com</span></a>
             <button
               class="copy-email-button"
               type="button"

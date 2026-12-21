@@ -29,8 +29,8 @@ test('NAV-001 LINK-001 desktop navigation targets unique existing sections witho
     const navigation = page.getByRole('navigation', { name: 'Primary navigation' });
     const sectionLinks = navigation.locator('a[href^="#"]');
     const hrefs = await sectionLinks.evaluateAll((links) => links.map((link) => link.getAttribute('href')));
-    expect(hrefs).toEqual(['#top', '#expertise', '#building', '#experience', '#about', '#contact']);
-    await expect(navigation.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '#building');
+    expect(hrefs).toEqual(['#top', '#building', '#experience', '#expertise', '#about', '#contact']);
+    await expect(navigation.getByRole('link', { name: 'Projects', exact: true })).toHaveAttribute('href', '#building');
 
     for (const href of hrefs) {
       expect(href).not.toBeNull();
@@ -92,14 +92,14 @@ test('NAV-002 NAV-003 mobile navigation exposes deterministic keyboard states', 
   });
 
   await test.step('Move keyboard focus into the open menu', async () => {
-    const expertiseLink = page.getByRole('link', { name: 'Expertise' });
+    const projectsLink = page.getByRole('link', { name: 'Projects', exact: true });
     if (browserName === 'webkit') {
       // WebKit follows the macOS preference that may omit links from the Tab sequence.
-      await expertiseLink.focus();
+      await projectsLink.focus();
     } else {
       await page.keyboard.press('Tab');
     }
-    await expect(expertiseLink).toBeFocused();
+    await expect(projectsLink).toBeFocused();
   });
 
   await test.step('Close with Escape and return focus to the trigger', async () => {
