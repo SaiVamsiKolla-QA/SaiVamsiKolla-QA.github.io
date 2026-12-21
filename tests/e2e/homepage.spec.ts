@@ -68,9 +68,9 @@ test('CONTENT-001 ASSET-001 homepage exposes the core recruiter path', async ({ 
     const evidenceText = await page.locator('.capability-strip').innerText();
     expect(evidenceText).not.toMatch(/Quality engineering experience|Coordinated across distributed work|AI-native test automation frameworks|10–15 integrations|3 active builds|AI product quality/i);
     await expect(hero.locator('.availability')).toHaveText(
-      'Burnaby, BC, Canada. Canadian citizen. Eligible to apply for TN status for qualifying U.S. roles.',
+      'Burnaby, BC, Canada. Canadian citizen.',
     );
-    expect(await page.locator('body').innerText()).not.toMatch(/eligible to work in (?:the )?US\s*\(TN visa\)/i);
+    expect(await page.locator('body').innerText()).not.toMatch(/eligible to apply for TN\s+status|eligible to work in (?:the )?US\s*\(TN visa\)/i);
 
     const capabilityHeadings = [
       'AI agents and LLM evaluation',

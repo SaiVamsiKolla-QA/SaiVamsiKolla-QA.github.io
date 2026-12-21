@@ -9,7 +9,7 @@ const contentPath = path.join(projectRoot, 'CONTENT.md');
 const robotsPath = path.join(projectRoot, 'robots.txt');
 const sitemapPath = path.join(projectRoot, 'sitemap.xml');
 const canonicalUrl = 'https://saivamsikolla-qa.github.io/';
-const requiredTnWording = 'Canadian citizen. Eligible to apply for TN status for qualifying U.S. roles.';
+const requiredAvailability = 'Burnaby, BC, Canada. Canadian citizen.';
 
 const [html, css, content, robots, sitemap] = await Promise.all([
   readFile(htmlPath, 'utf8'),
@@ -51,14 +51,14 @@ for (const reference of new Set(localReferences)) {
   }
 }
 
-if (!html.includes(requiredTnWording)) failures.push('index.html: required TN wording is missing');
-if (!content.includes(requiredTnWording)) failures.push('CONTENT.md: required TN wording is missing');
+if (!html.includes(requiredAvailability)) failures.push('index.html: required availability wording is missing');
+if (!content.includes(requiredAvailability)) failures.push('CONTENT.md: required availability wording is missing');
 if (!robots.includes(`Sitemap: ${canonicalUrl}sitemap.xml`)) failures.push('robots.txt: canonical sitemap URL is missing');
 if (!sitemap.includes(`<loc>${canonicalUrl}</loc>`)) failures.push('sitemap.xml: canonical portfolio URL is missing');
 
 const ignoredDirectories = new Set(['.git', 'node_modules', 'lighthouse-results', 'playwright-report', 'test-results']);
 const textExtensions = new Set(['.css', '.html', '.js', '.json', '.md', '.mjs', '.ts', '.txt', '.xml', '.yaml', '.yml']);
-const outdatedTnWording = /eligible to work in (?:the )?us\s*\(tn visa\)/i;
+const outdatedTnWording = /eligible to apply for TN\s+status|eligible to work in (?:the )?us\s*\(tn visa\)/i;
 
 async function collectTextFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });

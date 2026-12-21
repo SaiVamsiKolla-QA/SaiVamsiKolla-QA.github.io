@@ -69,7 +69,7 @@ The site contains no random rendering or JavaScript-dependent content visibility
 - Active-project disclosure and prohibited high-visibility claims.
 - Duplicate IDs, internal anchors, local asset responses, email, and URL format.
 - Canonical, Open Graph, Twitter, JSON-LD, `robots.txt`, and `sitemap.xml` metadata.
-- Exact TN wording in both public content sources and absence of outdated wording across repository text files.
+- Exact location and citizenship wording in both public content sources and absence of TN eligibility claims across repository text files.
 - Browser console errors, uncaught page errors, and failed local requests.
 - Axe scans across theme, viewport, and open-menu states.
 - Desktop/mobile Lighthouse and resource-size budgets.

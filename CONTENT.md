@@ -56,7 +56,7 @@ Secondary CTA:
 
 Availability:
 
-> Burnaby, BC, Canada. Canadian citizen. Eligible to apply for TN status for qualifying U.S. roles.
+> Burnaby, BC, Canada. Canadian citizen.
 
 Professional links:
 
